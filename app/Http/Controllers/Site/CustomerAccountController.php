@@ -19,6 +19,8 @@ class CustomerAccountController extends Controller
             'orders' => $u->orders()->where('status', 'paid')->latest()->get(),
             'mac' => Release::newest('macos'),
             'windows' => Release::newest('windows'),
+            'timerMac' => Release::newest('macos', 'timer'),
+            'timerWindows' => Release::newest('windows', 'timer'),
         ]);
     }
 

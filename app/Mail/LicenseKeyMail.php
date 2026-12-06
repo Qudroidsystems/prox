@@ -15,7 +15,7 @@ class LicenseKeyMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: $this->renewal ? 'Your SOLEDAYO Xpro updates are renewed' : 'Your SOLEDAYO Xpro licence key');
+        return new Envelope(subject: $this->renewal ? "Your {$this->license->productName()} updates are renewed" : "Your {$this->license->productName()} licence key");
     }
 
     public function content(): Content

@@ -77,7 +77,9 @@ php artisan xpro:public-key       # build this into Xpro (below)
 
 Never change `XPRO_SIGN_SECRET` afterwards: every activated computer would stop recognising its licence.
 In `.env` also set the prices (`XPRO_PRICE_*`), the email settings (`MAIL_*`, for licence keys and
-password links) and the Paystack keys. In Paystack (Settings › API keys & webhooks) set the webhook
+password links) and Paystack the same way as the other portals: `PAYSTACK_ACTIVE`, `PAYSTACK_MODE`
+(`sandbox` uses `PAYSTACK_TEST_SECRET_KEY`, `live` uses `PAYSTACK_LIVE_SECRET_KEY`; `PAYSTACK_SECRET_KEY` is the
+fallback for either) and the matching public keys. The console's Xpro Sales page says when it is in test mode. In Paystack (Settings › API keys & webhooks) set the webhook
 to `https://<site>/paystack/webhook`.
 
 Build Xpro for this site:
@@ -93,6 +95,11 @@ How it works: Xpro asks for a 30-day trial the first time it opens (once per com
 key (Standard: 2 computers, Pro: 3, each with a year of updates) is activated in Xpro; the site
 returns a signed licence (Ed25519) that works offline, renewed when Xpro checks in (every 30 days;
 up to 180 days offline). Customers move a licence by removing a computer in their account.
+
+**SOLEDAYO X (the timer) is sold separately** on the same site (`/soledayo-x`): its own prices
+(`XPRO_PRICE_TIMER_*`), its own 30-day trial, keys starting `SDYX-` (Xpro keys start `XPRO-`), and its
+own versions to download. The apps say which one they are (`"product": "xpro"` or `"timer"`), so a
+timer key never activates Xpro and the other way round.
 
 ## Sign in from Xpro
 

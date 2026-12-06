@@ -41,6 +41,22 @@
 </section>
 
 <section class="wrap">
+    <div class="card" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+        <div style="flex: 0 1 260px; text-align: center; background: #05070D; border-radius: 14px; padding: 22px">
+            <div class="dim" style="letter-spacing: 3px; font-size: 12px">SERMON</div>
+            <div style="font-size: 56px; font-weight: 700; color: var(--gold); line-height: 1.1">24:59</div>
+            <div class="dim" style="font-size: 12px">Next: Altar call</div>
+        </div>
+        <div style="flex: 1 1 380px">
+            <span class="eyebrow">ALSO FROM SOLEDAYO</span>
+            <h2 style="margin-top: 14px">SOLEDAYO X, the service timer</h2>
+            <p class="lead" style="margin: 0 0 18px">A countdown for the screen and the pulpit, run sheets for every service and a phone remote. Its own app and licence, with its own free trial.</p>
+            <a class="btn btn-line" href="{{ route('timer') }}">Discover SOLEDAYO X</a>
+        </div>
+    </div>
+</section>
+
+<section class="wrap">
     <h2 style="margin-bottom: 24px">From download to Sunday</h2>
     <div class="grid3">
         <div style="border-top: 3px solid var(--gold); padding-top: 16px"><b style="color: var(--gold)">1 · DOWNLOAD</b><p class="muted">Get Xpro for Mac or Windows. The trial starts the first time you open it, with every feature for {{ config('xpro.trial_days') }} days.</p></div>

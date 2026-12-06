@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class License extends Model
 {
-    protected $fillable = ['customer_id', 'key', 'plan', 'seats', 'status', 'updates_until', 'note'];
+    protected $fillable = ['customer_id', 'product', 'key', 'plan', 'seats', 'status', 'updates_until', 'note'];
 
     protected function casts(): array
     {
@@ -34,6 +34,11 @@ class License extends Model
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    public function productName(): string
+    {
+        return \App\Support\Licensing::productName($this->product ?? 'xpro');
     }
 
     public function planName(): string

@@ -1,15 +1,17 @@
 @extends('layouts.master', ['pagetitle' => 'Xpro Sales'])
 @section('content')
 <div class="main-content"><div class="page-content"><div class="container-fluid">
-    <x-cb.hero title="SOLEDAYO Xpro sales" icon="ri-shopping-bag-3-line" subtitle="Licences sold on the website, payments, free trials and the versions people download." />
+    <x-cb.hero title="SOLEDAYO sales" icon="ri-shopping-bag-3-line" subtitle="SOLEDAYO Xpro and the SOLEDAYO X timer: licences sold on the website, payments, free trials and the versions people download." />
     @include('sales.tabs')
 
     @unless (\App\Support\Signer::enabled())
         <div class="alert alert-danger">Licences cannot be signed yet: run <code>php artisan xpro:keys --write</code> on the server, then build the public key into Xpro.</div>
     @endunless
-    @unless (\App\Support\Paystack::enabled())
-        <div class="alert alert-warning">Payments are off: add PAYSTACK_SECRET_KEY and PAYSTACK_PUBLIC_KEY to .env.</div>
-    @endunless
+    @if (\App\Support\Paystack::problem())
+        <div class="alert alert-warning">{{ \App\Support\Paystack::problem() }}</div>
+    @elseif (\App\Support\Paystack::mode() !== 'live')
+        <div class="alert alert-info">Paystack is in <b>test mode</b> (PAYSTACK_MODE=sandbox): no real money is taken. Set PAYSTACK_MODE=live with the live keys to start selling.</div>
+    @endif
 
     <div class="row g-3 mb-3">
         @foreach ($stats as $label => $value)

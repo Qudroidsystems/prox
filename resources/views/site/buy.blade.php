@@ -2,7 +2,7 @@
 @section('content')
 <section class="wrap auth" style="max-width: 560px">
     <div class="card">
-        <h1 style="font-size: 30px">{{ empty($plan['renewal']) ? 'Buy SOLEDAYO Xpro ' . $plan['name'] : 'Renew updates' }}</h1>
+        <h1 style="font-size: 30px">{{ empty($plan['renewal']) ? 'Buy ' . ($plan['name'] === $product ? $product : "$product {$plan['name']}") : "Renew $product updates" }}</h1>
         <ul class="muted" style="line-height: 1.9">@foreach ($plan['features'] as $f)<li>{{ $f }}</li>@endforeach</ul>
         @unless ($ready)
             <div class="error">Payments are not open yet. Please check back soon or contact us.</div>

@@ -21,7 +21,7 @@ class SiteTest extends TestCase
 
     public function test_public_pages_render(): void
     {
-        Release::create(['platform' => 'macos', 'version' => '1.0.0', 'url' => 'https://x.test/a.dmg', 'published' => true]);
+        Release::create(['product' => 'xpro', 'platform' => 'macos', 'version' => '1.0.0', 'url' => 'https://x.test/a.dmg', 'published' => true]);
         $this->get('/')->assertOk()->assertSee('SOLEDAYO');
         $this->get('/pricing')->assertOk()->assertSee('Download the free trial')->assertSee('Version 1.0.0')->assertSee('Coming soon');
         $this->get('/download/mac')->assertRedirect('https://x.test/a.dmg');
@@ -65,8 +65,8 @@ class SiteTest extends TestCase
         $this->actingAs($admin)->post(route('sales.licences.issue'), ['email' => 'pastor@x.test', 'plan' => 'standard', 'note' => 'gift'])->assertRedirect();
         $this->assertSame(2, License::where('customer_id', $c->id)->count());
         Mail::assertSent(LicenseKeyMail::class);
-        $this->actingAs($admin)->post(route('sales.versions.add'), ['platform' => 'windows', 'version' => '1.0.0', 'url' => 'https://x.test/a.exe'])->assertRedirect();
-        $this->assertSame(1, Release::count());
+        $this->actingAs($admin)->post(route('sales.versions.add'), ['product' => 'timer', 'platform' => 'windows', 'version' => '1.0.0', 'url' => 'https://x.test/a.exe'])->assertRedirect();
+        $this->assertSame('timer', Release::first()->product);
 
         // Someone without the permission cannot open them.
         $desk = User::create(['name' => 'Desk', 'email' => 'd@church.org', 'password' => 'password1']);

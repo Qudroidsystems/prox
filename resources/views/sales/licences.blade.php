@@ -1,14 +1,14 @@
 @extends('layouts.master', ['pagetitle' => 'Licences'])
 @section('content')
 <div class="main-content"><div class="page-content"><div class="container-fluid">
-    <x-cb.hero title="Licences" icon="ri-key-2-line" subtitle="Every licence key, who has it and how many computers use it." />
+    <x-cb.hero title="Licences" icon="ri-key-2-line" subtitle="Every licence key for SOLEDAYO Xpro and the SOLEDAYO X timer: who has it and how many computers use it." />
     @include('sales.tabs')
 
     <x-cb.card title="Make a licence without payment" icon="ri-gift-line">
         <p class="text-muted small">For a partner church, a replacement or a gift. The person needs a customer account on the website; the key is emailed to them.</p>
         <form method="POST" action="{{ route('sales.licences.issue') }}" class="row g-2 align-items-end">@csrf
             <div class="col-md-4"><label class="form-label">Their email</label><input name="email" type="email" class="form-control" required></div>
-            <div class="col-md-2"><label class="form-label">Plan</label><select name="plan" class="form-select">@foreach ($plans as $k => $p)<option value="{{ $k }}">{{ $p['name'] }}</option>@endforeach</select></div>
+            <div class="col-md-2"><label class="form-label">Plan</label><select name="plan" class="form-select">@foreach ($plans as $k => $p)<option value="{{ $k }}">{{ \App\Support\Licensing::productName($p['product'] ?? 'xpro') }}{{ $p['name'] !== \App\Support\Licensing::productName($p['product'] ?? 'xpro') ? ' ' . $p['name'] : '' }}</option>@endforeach</select></div>
             <div class="col-md-4"><label class="form-label">Note <span class="small text-muted">(only you see it)</span></label><input name="note" class="form-control" maxlength="190"></div>
             <div class="col-md-2"><button class="btn btn-primary w-100">Make licence</button></div>
         </form>
@@ -22,12 +22,13 @@
             <div class="empty-state"><i class="ri-key-line"></i><h6>No licences{{ $q ? ' match' : ' yet' }}</h6></div>
         @else
         <table class="cb-table stack">
-            <thead><tr><th>Key</th><th>Customer</th><th>Plan</th><th>Computers</th><th>Updates until</th><th>Status</th><th></th></tr></thead>
+            <thead><tr><th>Key</th><th>Customer</th><th>App</th><th>Plan</th><th>Computers</th><th>Updates until</th><th>Status</th><th></th></tr></thead>
             <tbody>
             @foreach ($licenses as $l)
                 <tr>
                     <td data-label="Key"><code>{{ $l->key }}</code>@if ($l->note)<div class="small text-muted">{{ $l->note }}</div>@endif</td>
                     <td data-label="Customer"><span class="subject-name">{{ $l->customer->licensee() }}</span><div class="small text-muted">{{ $l->customer->email }}</div></td>
+                    <td data-label="App">{{ $l->productName() }}</td>
                     <td data-label="Plan">{{ $l->planName() }}</td>
                     <td data-label="Computers">{{ $l->in_use }} / {{ $l->seats }}</td>
                     <td data-label="Updates until">{{ $l->updates_until?->format('j M Y') }}</td>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 
 use App\Models\License;
 use App\Models\Order;
+use App\Support\Licensing;
 use App\Support\Paystack;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -26,7 +27,8 @@ class BuyController extends Controller
         return view('site.buy', [
             'key' => $plan,
             'plan' => $this->plan($plan),
-            'licenses' => $r->user('customer')->licenses()->where('status', 'active')->get(),
+            'product' => Licensing::productName(Licensing::productOf($plan)),
+            'licenses' => $r->user('customer')->licenses()->where('status', 'active')->where('product', Licensing::productOf($plan))->get(),
             'ready' => Paystack::enabled(),
         ]);
     }
@@ -41,7 +43,7 @@ class BuyController extends Controller
         }
         $licenseId = null;
         if (! empty($p['renewal'])) {
-            $l = License::where('customer_id', $r->user('customer')->id)->whereKey($d['license_id'] ?? 0)->first();
+            $l = License::where('customer_id', $r->user('customer')->id)->where('product', Licensing::productOf($plan))->whereKey($d['license_id'] ?? 0)->first();
             if (! $l) {
                 return back()->withErrors(['license_id' => 'Choose the licence to renew.']);
             }

@@ -23,8 +23,8 @@ class LicensingTest extends TestCase
     {
         parent::setUp();
         [$secret, $this->pk] = Signer::newKeys();
-        config(['xpro.sign_secret' => $secret, 'xpro.paystack.secret' => 'sk_test_x', 'xpro.paystack.public' => 'pk_test_x',
-            'xpro.plans.standard.ngn' => 150000, 'xpro.plans.standard.usd' => 120]);
+        config(['xpro.sign_secret' => $secret, 'services.paystack.mode' => 'sandbox', 'services.paystack.test_secret_key' => 'sk_test_x',
+            'xpro.plans.standard.ngn' => 150000, 'xpro.plans.standard.usd' => 120, 'xpro.plans.timer.ngn' => 60000]);
     }
 
     private const M1 = 'machine-aaaaaaaaaaaaaaaa';
@@ -110,9 +110,9 @@ class LicensingTest extends TestCase
 
     public function test_latest_release(): void
     {
-        \App\Models\Release::create(['platform' => 'macos', 'version' => '1.0.0', 'url' => 'https://x.test/a.dmg', 'published' => true]);
-        \App\Models\Release::create(['platform' => 'macos', 'version' => '1.2.0', 'url' => 'https://x.test/b.dmg', 'published' => true]);
-        \App\Models\Release::create(['platform' => 'macos', 'version' => '1.3.0', 'url' => 'https://x.test/c.dmg', 'published' => false]);
+        \App\Models\Release::create(['product' => 'xpro', 'platform' => 'macos', 'version' => '1.0.0', 'url' => 'https://x.test/a.dmg', 'published' => true]);
+        \App\Models\Release::create(['product' => 'xpro', 'platform' => 'macos', 'version' => '1.2.0', 'url' => 'https://x.test/b.dmg', 'published' => true]);
+        \App\Models\Release::create(['product' => 'xpro', 'platform' => 'macos', 'version' => '1.3.0', 'url' => 'https://x.test/c.dmg', 'published' => false]);
         $this->getJson('/api/v1/releases/latest?platform=macos')->assertOk()->assertJson(['version' => '1.2.0']);
     }
 
@@ -177,5 +177,67 @@ class LicensingTest extends TestCase
         $this->actingAs(Customer::factory()->create(), 'customer')->delete(route('site.account.computer', $a))->assertForbidden();
         $this->actingAs($l->customer, 'customer')->delete(route('site.account.computer', $a))->assertRedirect();
         $this->assertNotNull($a->fresh()->deactivated_at);
+    }
+
+    public function test_the_timer_is_a_separate_product(): void
+    {
+        // Its own trial: trying the timer does not use up the Xpro trial on the same computer.
+        $x = $this->postJson('/api/v1/trial', ['machine' => self::M1])->assertOk()->json('token');
+        $this->travel(40)->days();
+        $t = $this->postJson('/api/v1/trial', ['machine' => self::M1, 'product' => 'timer'])->assertOk()->json();
+        $this->assertSame(30, $t['days_left']);
+        $this->assertSame('timer', Signer::verify($t['token'], $this->pk)['product']);
+        $this->assertSame('xpro', Signer::verify($x, $this->pk)['product']);
+        $this->assertSame(0, $this->postJson('/api/v1/trial', ['machine' => self::M1])->json('days_left'));
+
+        // Timer keys start SDYX and only work in the timer; Xpro keys only in Xpro.
+        $timer = $this->license('timer');
+        $xpro = $this->license('standard');
+        $this->assertStringStartsWith('SDYX-', $timer->key);
+        $this->assertSame(2, $timer->seats);
+        $this->postJson('/api/v1/activate', ['key' => $timer->key, 'machine' => self::M1])->assertStatus(409)->assertJson(['error' => 'wrong_product']);
+        $this->postJson('/api/v1/activate', ['key' => $xpro->key, 'machine' => self::M1, 'product' => 'timer'])->assertStatus(409)->assertJson(['error' => 'wrong_product']);
+        $r = $this->postJson('/api/v1/activate', ['key' => strtolower($timer->key), 'machine' => self::M1, 'product' => 'timer'])->assertOk()->json();
+        $this->assertSame('timer', Signer::verify($r['token'], $this->pk)['product']);
+        $this->postJson('/api/v1/check', ['key' => $timer->key, 'machine' => self::M1, 'product' => 'timer'])->assertOk();
+    }
+
+    public function test_buying_the_timer_and_its_downloads(): void
+    {
+        Mail::fake();
+        $u = Customer::factory()->create();
+        Http::fake([
+            'api.paystack.co/transaction/initialize' => Http::response(['status' => true, 'data' => ['authorization_url' => 'https://checkout.paystack.com/t', 'access_code' => 't']]),
+            'api.paystack.co/transaction/verify/*' => Http::response(['status' => true, 'data' => ['status' => 'success', 'amount' => 6000000, 'currency' => 'NGN']]),
+        ]);
+        $this->actingAs($u, 'customer')->get('/buy/timer')->assertOk()->assertSee('Buy SOLEDAYO X');
+        $this->actingAs($u, 'customer')->post('/buy/timer', ['currency' => 'NGN'])->assertRedirect('https://checkout.paystack.com/t');
+        $this->actingAs($u, 'customer')->get('/paystack/callback?reference=' . Order::first()->reference);
+        $l = License::first();
+        $this->assertSame('timer', $l->product);
+        Mail::assertSent(LicenseKeyMail::class, fn ($m) => $m->envelope()->subject === 'Your SOLEDAYO X licence key');
+        $this->actingAs($u, 'customer')->get('/account')->assertSee($l->key)->assertSee('SOLEDAYO X')->assertSee('/buy/timer_renewal', false);
+
+        \App\Models\Release::create(['product' => 'timer', 'platform' => 'macos', 'version' => '2.1.0', 'url' => 'https://x.test/t.dmg', 'published' => true]);
+        \App\Models\Release::create(['product' => 'xpro', 'platform' => 'macos', 'version' => '1.0.0', 'url' => 'https://x.test/x.dmg', 'published' => true]);
+        $this->get('/soledayo-x/download/mac')->assertRedirect('https://x.test/t.dmg');
+        $this->get('/download/mac')->assertRedirect('https://x.test/x.dmg');
+        $this->getJson('/api/v1/releases/latest?platform=macos&product=timer')->assertJson(['version' => '2.1.0']);
+        $this->getJson('/api/v1/releases/latest?platform=macos')->assertJson(['version' => '1.0.0']);
+        $this->get('/soledayo-x')->assertOk()->assertSee('SOLEDAYO X keeps every service on time')->assertSee('Version 2.1.0')->assertSee('₦60,000');
+        $this->get('/pricing')->assertOk()->assertDontSee('₦60,000');
+    }
+
+    public function test_paystack_settings_work_like_the_other_portals(): void
+    {
+        config(['services.paystack' => ['active' => true, 'mode' => 'sandbox', 'secret_key' => 'sk_live_real', 'test_secret_key' => null]]);
+        $this->assertFalse(\App\Support\Paystack::enabled());        // test mode never uses a live key
+        config(['services.paystack.secret_key' => 'sk_test_abc']);
+        $this->assertSame('sk_test_abc', \App\Support\Paystack::secret());
+        config(['services.paystack.mode' => 'live', 'services.paystack.live_secret_key' => 'sk_live_main']);
+        $this->assertSame('sk_live_main', \App\Support\Paystack::secret());
+        config(['services.paystack.active' => 'false']);
+        $this->assertFalse(\App\Support\Paystack::enabled());
+        $this->assertStringContainsString('PAYSTACK_ACTIVE', \App\Support\Paystack::problem());
     }
 }

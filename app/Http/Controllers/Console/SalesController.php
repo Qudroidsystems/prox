@@ -22,8 +22,9 @@ class SalesController extends Controller
         $paid = Order::where('status', 'paid');
         return view('sales.overview', [
             'stats' => [
-                'Licences sold' => (clone $paid)->whereNotIn('plan', ['renewal'])->count(),
-                'Renewals' => (clone $paid)->where('plan', 'renewal')->count(),
+                'Xpro licences sold' => (clone $paid)->whereIn('plan', array_keys(Licensing::plans('xpro', false)))->count(),
+                'SOLEDAYO X licences sold' => (clone $paid)->whereIn('plan', array_keys(Licensing::plans('timer', false)))->count(),
+                'Renewals' => (clone $paid)->whereIn('plan', ['renewal', 'timer_renewal'])->count(),
                 'Naira received' => '₦' . number_format((clone $paid)->where('currency', 'NGN')->sum('amount') / 100),
                 'Dollars received' => '$' . number_format((clone $paid)->where('currency', 'USD')->sum('amount') / 100),
                 'Trials started (30 days)' => Trial::where('started_at', '>=', now()->subDays(30))->count(),
@@ -39,13 +40,13 @@ class SalesController extends Controller
         $list = License::with('customer')->withCount(['activations as in_use' => fn ($x) => $x->whereNull('deactivated_at')])
             ->when($q !== '', fn ($x) => $x->where('key', 'like', "%$q%")->orWhereHas('customer', fn ($u) => $u->where('email', 'like', "%$q%")->orWhere('church', 'like', "%$q%")->orWhere('name', 'like', "%$q%")))
             ->latest()->paginate(30)->withQueryString();
-        return view('sales.licences', ['licenses' => $list, 'q' => $q, 'plans' => collect(config('xpro.plans'))->reject(fn ($p) => ! empty($p['renewal']))]);
+        return view('sales.licences', ['licenses' => $list, 'q' => $q, 'plans' => collect(config('xpro.plans'))->reject(fn ($p) => ! empty($p['renewal']))->sortBy(fn ($p) => $p['product'] ?? 'xpro')]);
     }
 
     /** A licence without payment (a partner church, a replacement…), emailed to the customer. */
     public function issue(Request $r)
     {
-        $d = $r->validate(['email' => 'required|email|exists:customers,email', 'plan' => 'required|in:standard,pro', 'note' => 'nullable|string|max:190'], ['email.exists' => 'That person needs a customer account on the website first.']);
+        $d = $r->validate(['email' => 'required|email|exists:customers,email', 'plan' => 'required|in:' . implode(',', array_keys(collect(config('xpro.plans'))->reject(fn ($p) => ! empty($p['renewal']))->all())), 'note' => 'nullable|string|max:190'], ['email.exists' => 'That person needs a customer account on the website first.']);
         $u = Customer::where('email', $d['email'])->first();
         $l = Licensing::create($u, $d['plan'], $d['note'] ?? 'Issued by an administrator');
         Mail::to($u->email)->send(new LicenseKeyMail($l->load('customer')));
@@ -84,13 +85,14 @@ class SalesController extends Controller
     public function addRelease(Request $r)
     {
         $d = $r->validate([
+            'product' => 'required|in:' . implode(',', array_keys(config('xpro.products'))),
             'platform' => 'required|in:macos,windows',
             'version' => ['required', 'string', 'max:20', 'regex:/^\d+\.\d+\.\d+$/'],
             'url' => 'required|url|max:250',
             'notes' => 'nullable|string|max:5000',
         ], ['version.regex' => 'Write the version as 1.2.0.']);
         Release::create($d + ['published' => true]);
-        return back()->with('success', "Version {$d['version']} for " . ($d['platform'] === 'macos' ? 'Mac' : 'Windows') . ' is published.');
+        return back()->with('success', Licensing::productName($d['product']) . " {$d['version']} for " . ($d['platform'] === 'macos' ? 'Mac' : 'Windows') . ' is published.');
     }
 
     public function toggleRelease(Release $release)

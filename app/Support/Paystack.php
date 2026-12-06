@@ -17,14 +17,51 @@ use RuntimeException;
  */
 class Paystack
 {
+    /** 'live' or 'sandbox' (PAYSTACK_MODE). */
+    public static function mode(): string
+    {
+        return config('services.paystack.mode') === 'live' ? 'live' : 'sandbox';
+    }
+
+    /**
+     * The secret key for the mode, as in the other portals: live → PAYSTACK_LIVE_SECRET_KEY, then
+     * PAYSTACK_SECRET_KEY; sandbox → PAYSTACK_TEST_SECRET_KEY, then PAYSTACK_SECRET_KEY. Only a key of
+     * the right kind (sk_live_… or sk_test_…) is used, so a test key never takes real money and the other way round.
+     */
+    public static function secret(): ?string
+    {
+        $c = (array) config('services.paystack', []);
+        $set = self::mode() === 'live' ? 'live' : 'test';
+        foreach ([$c[$set . '_secret_key'] ?? null, $c['secret_key'] ?? null] as $k) {
+            if (is_string($k) && str_starts_with(trim($k), "sk_{$set}_")) {
+                return trim($k);
+            }
+        }
+        return null;
+    }
+
     public static function enabled(): bool
     {
-        return (string) config('xpro.paystack.secret') !== '';
+        return filter_var(config('services.paystack.active', true), FILTER_VALIDATE_BOOL) && self::secret() !== null;
+    }
+
+    /** Why payments are off, for the console ('' when they are on). */
+    public static function problem(): string
+    {
+        if (! filter_var(config('services.paystack.active', true), FILTER_VALIDATE_BOOL)) {
+            return 'Payments are switched off (PAYSTACK_ACTIVE=false).';
+        }
+        if (self::secret() === null) {
+            return self::mode() === 'live'
+                ? 'Payments are off: no live secret key (sk_live_…) in PAYSTACK_LIVE_SECRET_KEY or PAYSTACK_SECRET_KEY.'
+                : 'Payments are off: no test secret key (sk_test_…) in PAYSTACK_TEST_SECRET_KEY or PAYSTACK_SECRET_KEY.';
+        }
+        return '';
     }
 
     private static function http()
     {
-        return Http::withToken(config('xpro.paystack.secret'))->acceptJson()->timeout(30)->baseUrl(config('xpro.paystack.base'));
+        return Http::withToken((string) self::secret())->acceptJson()->timeout(30)->baseUrl(config('xpro.paystack.base'));
     }
 
     /** Creates the order and returns Paystack's payment page address. */
@@ -78,7 +115,7 @@ class Paystack
     /** Paystack's notification signature: HMAC-SHA512 of the raw body with the secret key. */
     public static function validSignature(string $body, ?string $signature): bool
     {
-        return self::enabled() && $signature && hash_equals(hash_hmac('sha512', $body, config('xpro.paystack.secret')), $signature);
+        return self::enabled() && $signature && hash_equals(hash_hmac('sha512', $body, (string) self::secret()), $signature);
     }
 
     /** Marks the order paid, makes or renews the licence and emails the key (only once). */

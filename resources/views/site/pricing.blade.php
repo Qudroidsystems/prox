@@ -26,19 +26,11 @@
     <p class="lead" style="margin-bottom: 24px">Pay once and keep it. Each licence includes a year of updates; renew for more.</p>
     <div class="grid3">
         @foreach ($plans as $key => $p)
-            <div @class(['card', 'plan', 'featured' => ! empty($p['featured'])])>
-                <div style="display: flex; justify-content: space-between; align-items: center">
-                    <b style="letter-spacing: 1px; color: {{ ! empty($p['featured']) ? 'var(--gold)' : 'var(--muted)' }}">{{ strtoupper($p['name']) }}</b>
-                    @if (! empty($p['featured']))<span class="pill" style="background: var(--gold); color: #0B0F18">Most churches</span>@endif
-                </div>
-                <div><span class="price">{{ $p['ngn'] > 0 ? '₦' . number_format($p['ngn']) : 'Price soon' }}</span> <span class="dim">{{ ! empty($p['renewal']) ? 'a year' : 'once' }}</span></div>
-                @if ($p['usd'] > 0)<div class="dim" style="font-size: 14px">or ${{ number_format($p['usd']) }} outside Nigeria</div>@endif
-                <ul>@foreach ($p['features'] as $f)<li>{{ $f }}</li>@endforeach</ul>
-                <a @class(['btn', 'btn-gold' => ! empty($p['featured']), 'btn-line' => empty($p['featured'])]) href="{{ route('buy', $key) }}">{{ ! empty($p['renewal']) ? 'Renew updates' : 'Buy ' . $p['name'] }}</a>
-            </div>
+            @include('site.plan-card', ['key' => $key, 'p' => $p])
         @endforeach
     </div>
-    <p class="dim" style="font-size: 14px; margin-top: 16px">Pay by card, bank transfer or USSD in naira through Paystack; international cards in dollars. Your licence key arrives by email straight away.</p>
+    <p class="dim" style="font-size: 14px; margin-top: 16px">Looking for the service timer? <a href="{{ route('timer') }}">SOLEDAYO X</a> is sold separately.</p>
+    <p class="dim" style="font-size: 14px; margin-top: 4px">Pay by card, bank transfer or USSD in naira through Paystack; international cards in dollars. Your licence key arrives by email straight away.</p>
 </section>
 
 <section id="faq" class="wrap">

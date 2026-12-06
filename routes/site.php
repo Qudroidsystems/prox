@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/pricing', [SiteController::class, 'pricing'])->name('pricing');
 Route::get('/download/{platform}', [SiteController::class, 'download'])->whereIn('platform', ['mac', 'windows'])->name('download');
+Route::get('/soledayo-x', [SiteController::class, 'timer'])->name('timer');
+Route::get('/soledayo-x/download/{platform}', [SiteController::class, 'downloadTimer'])->whereIn('platform', ['mac', 'windows'])->name('timer.download');
 
 Route::middleware('guest:customer')->group(function () {
     Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('site.login');

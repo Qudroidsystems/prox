@@ -1,0 +1,26 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/database/*.sqlite
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+/auth.json
+/.idea
+/.vscode
+/.fleet
+/.zed
+.DS_Store
+# vendor/ IS committed, so cPanel Git deploy works without composer on the server.
+
+# Left over from the school portal copy (not part of ProX)
+/_old_portal
+/_cktmp
+/_to_delete
+/Claude outputs
+/.kilo

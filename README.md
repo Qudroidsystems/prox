@@ -1,0 +1,113 @@
+# SOLEDAYO Xpro — church server
+
+The website, the church console and the API behind **SOLEDAYO Xpro** (presentation software) and
+the **Connect** app (departments: choir, ushers, pastors).
+
+| Address | What |
+|---|---|
+| `/` | **The SOLEDAYO Xpro website**: home, pricing, downloads, buying (Paystack), customers' accounts (`/login`, `/register`, `/account`) |
+| `/console` | **The church console**: people, roles, programmes, settings, and **Xpro Sales** |
+| `/api/prox/...` | Xpro and Connect (church accounts, roles, Connect, AI) |
+| `/api/v1/...` | Xpro licences (trial, activate, check in, new versions) |
+
+Website customers and church staff are separate accounts: a customer can never open the console. Built for THE EXPRESSION CHURCH by Qudroid Systems,
+in loving memory of Pastor Soledayo Ilemobayo.
+
+Laravel 12 · Spatie Permission (roles and permissions) · Sanctum (sign-in tokens for the apps) ·
+Velzon theme with the portal's CB UI and Apple style.
+
+## What it does
+
+| Church console (`/console`) | For |
+|---|---|
+| **People** | Accounts: add, edit, switch off, set a new password, delete. Give roles. |
+| **Roles** | Any name ("Projection Team", "Choir Lead"), a colour, and ticked permissions. |
+| **Permissions** | What roles can be allowed to do, and which roles have each. |
+| **Programmes** | Sunday Service, Youth Service… A role can be given for one programme only. |
+| **Church Settings** | Name and logo. |
+| **Xpro Sales** | Licences (search, revoke, free computers, make one without payment), payments, trials, versions to download. Needs the *licences.manage* permission. |
+| **My Account** | Details, password, signed-in devices. |
+
+A role is given **for every programme or for one**, and **optionally between two dates**
+(e.g. "Lyrics Operator, Youth Service, December only"). The super admin can do everything.
+The last super admin can't be removed, switched off or demoted.
+
+The apps use `https://<site>/api/prox/...` (health, setup, auth/login, me, users, roles, programs,
+permissions). Errors come back as `{"error": "code", "message": "words to show"}`.
+
+## The permission list
+
+`config/prox.php`. The apps read it from the server, so a new permission shows up in every role
+editor. After changing it: `php artisan prox:sync` (deploys run this for you).
+
+## Put it on cPanel (Git Version Control)
+
+One time:
+
+1. **Subdomain** — cPanel › Domains: create `prox.yourchurch.org` with document root
+   `prox_app/public`.
+2. **Database** — cPanel › MySQL Databases: create a database and a user, add the user with
+   *All privileges*.
+3. **PHP** — cPanel › MultiPHP Manager: PHP **8.2 or newer** for the subdomain.
+4. **Git** — cPanel › Git Version Control › Create: clone this repository
+   (e.g. into `repositories/soledayo-prox-server`). Then *Manage › Pull or Deploy › Deploy HEAD Commit*.
+   `.cpanel.yml` copies the app to `~/prox_app`.
+5. **.env** — in File Manager, copy `prox_app/.env.example` to `prox_app/.env` and fill in
+   `APP_URL` and the `DB_*` lines. Make the app key in cPanel › Terminal:
+   `cd ~/prox_app && php artisan key:generate`
+   (no Terminal? put any 32 random characters as `APP_KEY=base64:...` — ask the developer for one).
+6. **Deploy again** (step 4) — now it creates the tables.
+7. **SSL** — cPanel › SSL/TLS Status › Run AutoSSL, so the address starts with `https://`.
+8. Open `https://prox.yourchurch.org/console` — it asks for the **super admin** (your name, email, password)
+   and adds six ready-made roles.
+
+Updates: push to the repository, then *Deploy HEAD Commit*. `.env`, uploads and logs stay.
+
+If `/usr/local/bin/php` is not PHP 8.2 on your host, change `PHP=` in `.cpanel.yml`
+(for example `/opt/cpanel/ea-php82/root/usr/bin/php`).
+
+## The SOLEDAYO Xpro website: licences and payments
+
+One time, on the server (cPanel › Terminal):
+
+```bash
+php artisan xpro:keys --write     # makes the licence signing key in .env. Keep a safe copy of .env.
+php artisan xpro:public-key       # build this into Xpro (below)
+```
+
+Never change `XPRO_SIGN_SECRET` afterwards: every activated computer would stop recognising its licence.
+In `.env` also set the prices (`XPRO_PRICE_*`), the email settings (`MAIL_*`, for licence keys and
+password links) and the Paystack keys. In Paystack (Settings › API keys & webhooks) set the webhook
+to `https://<site>/paystack/webhook`.
+
+Build Xpro for this site:
+
+```bash
+flutter build macos --dart-define=XPRO_LICENSE_URL=https://<site> --dart-define=XPRO_PUBLIC_KEY=<xpro:public-key>
+```
+
+Publish installers in the console › Xpro Sales › Versions to download (upload the `.dmg`/`.exe`,
+for example to `public/downloads/`, and paste the address).
+
+How it works: Xpro asks for a 30-day trial the first time it opens (once per computer). A licence
+key (Standard: 2 computers, Pro: 3, each with a year of updates) is activated in Xpro; the site
+returns a signed licence (Ed25519) that works offline, renewed when Xpro checks in (every 30 days;
+up to 180 days offline). Customers move a licence by removing a computer in their account.
+
+## Sign in from Xpro
+
+Top bar › **Church account** › server `prox.yourchurch.org`, your email and password.
+
+## On your Mac (XAMPP)
+
+```bash
+cd /Applications/XAMPP/xamppfiles/htdocs/prox
+cp .env.example .env          # set DB_* for XAMPP MySQL, APP_URL=http://localhost:8000
+php artisan key:generate
+php artisan migrate
+php artisan serve             # website http://localhost:8000 · console http://localhost:8000/console
+php artisan test              # API, console, website and licences
+```
+
+`vendor/` is committed (the host needs no composer). After changing `composer.json`, run
+`composer update` and commit `vendor/` and `composer.lock` too.

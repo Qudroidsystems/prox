@@ -1,0 +1,12 @@
+---
+# cPanel › Git Version Control › "Deploy HEAD Commit" runs these steps.
+# The app is copied to ~/prox_app; point the subdomain's document root at ~/prox_app/public.
+# .env and storage/ (uploads, logs) on the server are kept between deploys.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/prox_app
+    - export PHP=/usr/local/bin/php
+    - mkdir -p $DEPLOYPATH
+    - /usr/bin/rsync -a --delete --exclude '.git' --exclude '.env' --exclude 'storage/' --exclude 'public/storage' --exclude 'bootstrap/cache/*.php' ./ $DEPLOYPATH/
+    - mkdir -p $DEPLOYPATH/storage/app/public $DEPLOYPATH/storage/framework/cache/data $DEPLOYPATH/storage/framework/sessions $DEPLOYPATH/storage/framework/views $DEPLOYPATH/storage/logs $DEPLOYPATH/bootstrap/cache
+    - cd $DEPLOYPATH && if [ -f .env ]; then $PHP artisan migrate --force && $PHP artisan prox:sync && $PHP artisan storage:link --force; $PHP artisan optimize:clear && $PHP artisan config:cache && $PHP artisan route:cache && $PHP artisan view:cache; fi

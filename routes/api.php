@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AiApiController as Ai;
 use App\Http\Controllers\Api\ConnectApiController as Connect;
 use App\Http\Controllers\Api\LicenseApiController as Licences;
 use App\Http\Controllers\Api\ProxApiController as Api;
+use App\Http\Controllers\Api\UpdatesApiController as Updates;
 use Illuminate\Support\Facades\Route;
 
 // SOLEDAYO apps:  https://<site>/api/prox/...   (answers are JSON: errors are {"error", "message"})
@@ -74,4 +75,9 @@ Route::prefix('v1')->middleware('throttle:30,1')->group(function () {
     Route::post('deactivate', [Licences::class, 'deactivate']);
     Route::post('check', [Licences::class, 'check']);
     Route::get('releases/latest', [Licences::class, 'latest']);
+
+    // New versions (with notes since the installed one) and the content library.
+    Route::get('updates', [Updates::class, 'updates']);
+    Route::get('library', [Updates::class, 'library']);
+    Route::get('library/{slug}/download', [Updates::class, 'download'])->name('library.download');
 });

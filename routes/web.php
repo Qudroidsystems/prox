@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Console\GuideController;
+use App\Http\Controllers\Console\LibraryController;
 use App\Http\Controllers\Console\SalesController;
 use App\Http\Controllers\Console\TicketController;
 use App\Http\Controllers\Auth\LoginController;
@@ -88,6 +89,10 @@ Route::middleware('installed')->group(function () {
             Route::get('/guides/{guide:id}', [GuideController::class, 'edit'])->name('guides.edit');
             Route::put('/guides/{guide:id}', [GuideController::class, 'update'])->name('guides.update');
             Route::delete('/guides/{guide:id}', [GuideController::class, 'destroy'])->name('guides.destroy');
+            Route::get('/library', [LibraryController::class, 'index'])->name('library.index');
+            Route::post('/library', [LibraryController::class, 'store'])->name('library.store');
+            Route::put('/library/{item}', [LibraryController::class, 'update'])->name('library.update');
+            Route::delete('/library/{item}', [LibraryController::class, 'destroy'])->name('library.destroy');
             Route::get('/messages', [TicketController::class, 'index'])->name('tickets.index');
             Route::get('/messages/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
             Route::post('/messages/{ticket}/reply', [TicketController::class, 'reply'])->name('tickets.reply');

@@ -148,7 +148,11 @@ class LicenseApiController extends Controller
     {
         $platform = (string) $r->query('platform', 'macos');
         $product = array_key_exists((string) $r->query('product'), config('xpro.products')) ? (string) $r->query('product') : 'xpro';
-        $rel = Release::newest($platform, $product);
-        return response()->json($rel ? ['version' => $rel->version, 'url' => $rel->url, 'notes' => $rel->notes] : ['version' => null]);
+        $arch = array_key_exists((string) $r->query('arch'), Release::ARCHES) ? (string) $r->query('arch') : null;
+        $rel = Release::newest($platform, $product, $arch, $r->query('channel') === 'beta' ? 'beta' : 'stable');
+        return response()->json($rel ? [
+            'version' => $rel->version, 'url' => $rel->url, 'notes' => $rel->notes, 'title' => $rel->title,
+            'arch' => $rel->arch, 'mandatory' => $rel->mandatory, 'size' => $rel->size, 'sha256' => $rel->sha256,
+        ] : ['version' => null]);
     }
 }

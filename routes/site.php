@@ -16,6 +16,7 @@ Route::middleware('count')->group(function () {
     Route::get('/pricing', [SiteController::class, 'pricing'])->name('pricing');
     Route::get('/downloads', [SiteController::class, 'downloads'])->name('downloads');
     Route::get('/changelog', [SiteController::class, 'changelog'])->name('changelog');
+    Route::get('/library', [SiteController::class, 'library'])->name('library');
     Route::get('/help', [SiteController::class, 'help'])->name('help');
     Route::get('/help/{guide}', [SiteController::class, 'guide'])->name('help.guide');
     Route::get('/contact', [SiteController::class, 'contact'])->name('contact');

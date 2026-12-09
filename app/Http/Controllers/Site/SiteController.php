@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Guide;
+use App\Models\LibraryItem;
 use App\Models\Release;
 use App\Models\Ticket;
 use App\Support\Licensing;
@@ -57,6 +58,18 @@ class SiteController extends Controller
     {
         $product = array_key_exists((string) $r->query('app'), config('xpro.products')) ? (string) $r->query('app') : 'xpro';
         return view('site.changelog', ['product' => $product, 'entries' => Release::changelog($product, 100)]);
+    }
+
+    /** Song packs, Bibles, themes and media (free ones download here; licensed ones inside the app). */
+    public function library(Request $r)
+    {
+        $kind = array_key_exists((string) $r->query('kind'), LibraryItem::KINDS) ? (string) $r->query('kind') : null;
+        $live = LibraryItem::where('published', true);
+        return view('site.library', [
+            'items' => (clone $live)->when($kind, fn ($q) => $q->where('kind', $kind))->orderBy('kind')->orderBy('title')->get(),
+            'counts' => (clone $live)->selectRaw('kind, count(*) as n')->groupBy('kind')->pluck('n', 'kind'),
+            'kind' => $kind,
+        ]);
     }
 
     public function timer()

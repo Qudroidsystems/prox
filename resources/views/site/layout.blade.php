@@ -25,6 +25,7 @@
             <a href="{{ route('home') }}#features">Features</a>
             <a href="{{ route('changelog') }}" @class(['on' => request()->routeIs('changelog')])>What's new</a>
             <a href="{{ route('downloads') }}" @class(['on' => request()->routeIs('downloads')])>Downloads</a>
+            <a href="{{ route('library') }}" @class(['on' => request()->routeIs('library')])>Library</a>
             <a href="{{ route('pricing') }}" @class(['on' => request()->routeIs('pricing', 'buy')])>Pricing</a>
             <a href="{{ route('help') }}" @class(['on' => request()->routeIs('help*')])>Help</a>
             <a href="{{ route('timer') }}" @class(['on' => request()->routeIs('timer')])>SOLEDAYO X</a>
@@ -56,6 +57,7 @@
             <a href="{{ route('home') }}#features">Features</a>
             <a href="{{ route('changelog') }}">What's new</a>
             <a href="{{ route('downloads') }}">Downloads</a>
+            <a href="{{ route('library') }}">Library</a>
             <a href="{{ route('pricing') }}">Pricing</a>
             <a href="{{ route('timer') }}">SOLEDAYO X timer</a>
         </div>

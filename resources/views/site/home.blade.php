@@ -12,6 +12,7 @@
         'spark' => '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
         'doc' => '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
     ];
+    $colors = ['mic' => '#6366F1', 'book' => '#8B5CF6', 'music' => '#EC4899', 'screens' => '#0EA5E9', 'wand' => '#F59E0B', 'phone' => '#10B981', 'spark' => '#A855F7', 'doc' => '#14B8A6'];
     $scenes = [
         ['said' => '…so turn with me to Romans chapter eight, verse twenty-eight, and read with me…', 'hit' => 'Romans chapter eight, verse twenty-eight', 'slide' => 0],
         ['said' => '…and the Greek word Paul uses here for love is agapē, a love that gives itself…', 'hit' => 'agapē', 'slide' => 1],
@@ -96,13 +97,13 @@
             <p class="lead">Songs, scripture and media share one preview, one live screen and the same keys, so a new volunteer learns it in one rehearsal.</p>
         </div>
         <div class="bento">
-            <div class="card feature wide reveal">
+            <div class="card feature wide reveal" style="--c: #6366F1">
                 <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">{!! $icon['mic'] !!}</svg></div>
                 <h3 style="margin-top: 18px">Scripture that follows the sermon</h3>
                 <p>SoleXpro listens to the preacher and cues the verse as soon as it is named, ready for you to send live. It works on the laptop, with an online service as a sharper option.</p>
                 <div class="art"><div class="art-wave">@for ($i = 0; $i < 48; $i++)<i style="animation-delay: -{{ ($i * 37 % 100) / 100 }}s"></i>@endfor</div></div>
             </div>
-            <div class="card feature reveal" style="--d: .08s">
+            <div class="card feature reveal" style="--d: .08s; --c: #8B5CF6">
                 <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">{!! $icon['book'] !!}</svg></div>
                 <h3 style="margin-top: 18px">Greek and Hebrew word studies</h3>
                 <p>Strong's numbers, transliterations and root meanings, ready when the preacher says "the Greek word for love".</p>
@@ -112,23 +113,23 @@
                 ['music', 'Songs that are quick to bring in', 'Bring your library from EasyWorship, SongSelect, OpenLyrics or ChordPro. Choose lines per slide and show a translation under each line.'],
                 ['screens', 'Every screen at once', 'Main screen, stage display for the pulpit and band, LED walls split into zones, and a see-through lower third for the livestream.'],
             ] as $i => [$ic, $t, $d])
-                <div class="card feature reveal" style="--d: {{ $i * .08 }}s">
+                <div class="card feature reveal" style="--d: {{ $i * .08 }}s; --c: {{ $colors[$ic] }}">
                     <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">{!! $icon[$ic] !!}</svg></div>
                     <h3 style="margin-top: 18px">{{ $t }}</h3><p>{{ $d }}</p>
                 </div>
             @endforeach
-            <div class="card feature reveal" style="--d: .16s">
+            <div class="card feature reveal" style="--d: .16s; --c: #F59E0B">
                 <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">{!! $icon['wand'] !!}</svg></div>
                 <h3 style="margin-top: 18px">Theme Studio</h3>
                 <p>Your own looks: fonts, outlines, shadows, moving backgrounds and where every line sits.</p>
-                <div class="art art-swatches"><i style="background: #FAFAFA"></i><i style="background: #A1A1AA"></i><i style="background: #3F3F46"></i><i style="background: #09090B"></i></div>
+                <div class="art art-swatches"><i style="background: linear-gradient(135deg, #6366F1, #8B5CF6)"></i><i style="background: linear-gradient(135deg, #EC4899, #F472B6)"></i><i style="background: linear-gradient(135deg, #F59E0B, #F97316)"></i><i style="background: linear-gradient(135deg, #10B981, #06B6D4)"></i></div>
             </div>
             @foreach ([
                 ['phone', 'SOLEDAYO Connect for the team', 'The choir sends songs, ushers send announcements and the pastor messages the desk, all from their phones.'],
                 ['spark', 'AI help on the desk', 'Find a verse from half a sentence, turn sermon notes into slides, translate lyrics and summarise the message.'],
                 ['doc', 'Sermon transcripts', 'Keep what was preached as a transcript and export it as a PDF or text file for the church\'s notes.'],
             ] as $i => [$ic, $t, $d])
-                <div class="card feature reveal" style="--d: {{ $i * .08 }}s">
+                <div class="card feature reveal" style="--d: {{ $i * .08 }}s; --c: {{ $colors[$ic] }}">
                     <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">{!! $icon[$ic] !!}</svg></div>
                     <h3 style="margin-top: 18px">{{ $t }}</h3><p>{{ $d }}</p>
                 </div>

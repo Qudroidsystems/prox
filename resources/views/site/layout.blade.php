@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ isset($title) ? $title . ' · ' : '' }}SoleXpro</title>
     <meta name="description" content="{{ $description ?? 'SoleXpro is church presentation software for Mac and Windows: songs, scripture that follows the sermon, media, stage display, LED walls and livestream, from one desk.' }}">
-    <meta name="theme-color" content="#08080A">
+    <meta name="theme-color" content="#090D1A">
     <meta name="color-scheme" content="dark light">
     {{-- The saved theme (or the computer's) before the page paints, so it never flashes the wrong one. --}}
     <script>(function(){var t;try{t=localStorage.getItem('sx-theme')}catch(e){}if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
@@ -16,8 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=4">
-    <script src="{{ asset('js/site.js') }}?v=4" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=5">
+    <script src="{{ asset('js/site.js') }}?v=5" defer></script>
 </head>
 <body>
 <div class="top-bar">

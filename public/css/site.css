@@ -1,24 +1,33 @@
-/* SoleXpro website. Two themes (dark and light) in black, white and greys; motion that respects "reduce motion". */
+/* SoleXpro website. Two themes (dark and light): indigo and violet for the brand, warm amber for "live",
+   slate-tinted neutrals; motion that respects "reduce motion". */
 :root, [data-theme="dark"] {
-  --bg: #08080A; --bg-2: #0E0E11; --card: #111114; --card-2: #17171B; --line: #222227; --line-2: #2F2F35;
-  --text: #F4F4F5; --muted: #A1A1AA; --dim: #71717A;
-  --fg: #FAFAFA; --on-fg: #09090B;            /* the strong colour (primary buttons, live) and the text on it */
-  --screen: #000000; --screen-text: #FAFAFA;    /* projector screens stay black in both themes */
-  --glow: rgba(255,255,255,.10); --shadow: 0 30px 80px rgba(0,0,0,.55);
-  --grid: rgba(255,255,255,.045);
+  --bg: #090D1A; --bg-2: #0E1325; --card: #111830; --card-2: #172041; --line: #1E2847; --line-2: #2B3760;
+  --text: #EEF2FF; --muted: #A7B1CE; --dim: #6E7A9C;
+  --p: #818CF8; --p-strong: #6366F1; --p2: #A78BFA; --p3: #F472B6;      /* indigo, violet, pink */
+  --accent: #FBBF24; --accent-2: #F97316;                                  /* amber, orange: what is live */
+  --fg: #6366F1; --on-fg: #FFFFFF;
+  --p-soft: rgba(129,140,248,.14); --p-line: rgba(129,140,248,.35);
+  --screen: #070B18; --screen-text: #F8FAFF;
+  --glow: rgba(129,140,248,.22); --shadow: 0 30px 80px rgba(3,6,20,.6);
+  --grid: rgba(148,163,255,.06);
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg: #FAFAFA; --bg-2: #F4F4F5; --card: #FFFFFF; --card-2: #F7F7F8; --line: #E4E4E7; --line-2: #D4D4D8;
-  --text: #09090B; --muted: #52525B; --dim: #8A8A93;
-  --fg: #09090B; --on-fg: #FAFAFA;
-  --screen: #09090B; --screen-text: #FAFAFA;
-  --glow: rgba(0,0,0,.06); --shadow: 0 30px 70px rgba(9,9,11,.12);
-  --grid: rgba(0,0,0,.05);
+  --bg: #F7F8FD; --bg-2: #EEF1FA; --card: #FFFFFF; --card-2: #F4F6FD; --line: #E2E7F3; --line-2: #CCD4E8;
+  --text: #0F172A; --muted: #475569; --dim: #7C8AA5;
+  --p: #4F46E5; --p-strong: #4F46E5; --p2: #7C3AED; --p3: #DB2777;
+  --accent: #D97706; --accent-2: #EA580C;
+  --fg: #4F46E5; --on-fg: #FFFFFF;
+  --p-soft: rgba(79,70,229,.08); --p-line: rgba(79,70,229,.25);
+  --screen: #0B1022; --screen-text: #F8FAFF;
+  --glow: rgba(99,102,241,.16); --shadow: 0 30px 70px rgba(30,41,99,.14);
+  --grid: rgba(79,70,229,.06);
   color-scheme: light;
 }
 :root { --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; --radius: 16px; --ease: cubic-bezier(.2,.7,.2,1);
-  /* kept so older pages still work */ --gold: var(--fg); --gold-2: var(--muted); --white: var(--fg); --black: var(--on-fg); }
+  --grad: linear-gradient(135deg, var(--p-strong) 0%, var(--p2) 55%, var(--p3) 110%);
+  --grad-warm: linear-gradient(135deg, var(--accent), var(--accent-2));
+  /* kept so older pages still work */ --gold: var(--p); --gold-2: var(--p2); --white: var(--text); --black: var(--bg); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -384,3 +393,102 @@ footer { border-top: 1px solid var(--line); margin-top: 60px; background: var(--
 /* centred page headings (pricing, downloads…) */
 .hero.center { text-align: center; } .hero.center .lead { margin: 0 auto; } .hero.center h1 { max-width: 900px; margin-left: auto; margin-right: auto; }
 .hero.center .os-buttons { justify-content: center; }
+
+
+/* ---------- colour layer ---------- */
+.kicker { color: var(--p); } .kicker::before { background: var(--grad); height: 2px; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand .mark { background: var(--grad); color: #fff; box-shadow: 0 6px 18px var(--glow); }
+.nav a.on { color: var(--p); background: var(--p-soft); }
+.btn-gold, .btn-primary { background: var(--grad); background-size: 140% 140%; color: #fff; border: 0; box-shadow: 0 8px 24px var(--glow); }
+.btn-gold:hover, .btn-primary:hover { color: #fff; background-position: 100% 0; box-shadow: 0 12px 32px var(--glow), 0 0 0 4px var(--p-soft); }
+.btn-line:hover { border-color: var(--p-line); color: var(--p); background: var(--p-soft); }
+.os-btn.main { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 10px 30px var(--glow); } .os-btn.main:hover { color: #fff; }
+.os-btn:hover { border-color: var(--p-line); }
+.eyebrow { border-color: var(--p-line); background: var(--p-soft); color: var(--text); }
+.eyebrow .badge { background: var(--grad); color: #fff; }
+.eyebrow .dot { background: var(--accent); box-shadow: 0 0 0 0 rgba(251,191,36,.5); }
+.hero-note span::before { color: #10B981; }
+input:focus, select:focus, textarea:focus { border-color: var(--p); box-shadow: 0 0 0 4px var(--p-soft); }
+.pill-green { background: var(--grad); color: #fff; border-color: transparent; }
+::selection { background: var(--p); color: #fff; }
+
+/* hero: coloured light */
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 760px; pointer-events: none;
+  background: radial-gradient(40% 50% at 20% 20%, rgba(99,102,241,.22), transparent 70%), radial-gradient(35% 45% at 85% 30%, rgba(167,139,250,.20), transparent 70%), radial-gradient(30% 40% at 60% 85%, rgba(244,114,182,.12), transparent 70%);
+  animation: aurora 18s ease-in-out infinite alternate; mask-image: linear-gradient(#000 55%, transparent 95%); -webkit-mask-image: linear-gradient(#000 55%, transparent 95%); }
+[data-theme="light"] .hero::before { opacity: .75; }
+@keyframes aurora { to { transform: translate3d(3%, 4%, 0) scale(1.08); } }
+.bg-light { background: radial-gradient(circle, rgba(129,140,248,.25), transparent 65%); }
+
+/* the demo */
+.demo-window { border-color: var(--p-line); box-shadow: var(--shadow), 0 0 0 6px var(--p-soft); }
+.demo-bar .rec::before { background: #EF4444; }
+.demo-screen { background: radial-gradient(120% 90% at 50% 0%, #1A2150, var(--screen) 65%); }
+.demo-screen.live { outline-color: var(--accent); box-shadow: 0 0 40px rgba(251,191,36,.25); }
+.demo-screen .tag-live { background: var(--grad-warm); color: #1A1200; }
+.demo-heard .said mark { background: var(--p-soft); color: var(--p); box-shadow: inset 0 -2px 0 var(--p); border-radius: 3px; }
+.wave i { background: var(--p); }
+.chip.on { background: var(--grad); color: #fff; border-color: transparent; }
+.chip.on:last-child { background: var(--grad-warm); color: #1A1200; }
+.slide .greek { background: linear-gradient(135deg, #C7D2FE, #F0ABFC); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.float-card .ic { background: var(--grad); color: #fff; }
+.float-card.b .ic { background: linear-gradient(135deg, #10B981, #06B6D4); }
+
+/* works-with strip */
+.marquee .item::after { color: var(--p); }
+
+/* Sunday flow */
+.flow::after { background: var(--grad); height: 2px; }
+.flow.in .flow-step .n { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 8px 22px var(--glow); }
+
+/* features: each icon has its own colour (set with --c on the card) */
+.feature { --c: var(--p); }
+.feature .ic { background: color-mix(in srgb, var(--c) 14%, transparent); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
+.feature .ic svg { stroke: var(--c); }
+.feature::before { background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--c) 18%, transparent), transparent 60%); }
+.feature:hover { border-color: color-mix(in srgb, var(--c) 40%, transparent); }
+.art-wave i { background: linear-gradient(180deg, var(--p), var(--p2)); opacity: .45; } .feature:hover .art-wave i { opacity: 1; background: linear-gradient(180deg, var(--p), var(--p2)); }
+.art-greek { color: var(--c); }
+
+/* one laptop diagram */
+.hub { background: radial-gradient(60% 80% at 50% 50%, var(--p-soft), transparent 70%), var(--card); }
+.hub .lines path.flowing { stroke: var(--p); opacity: .9; }
+.hub-node:hover { border-color: var(--p-line); }
+.hub-node .s { background: linear-gradient(135deg, #1E2A6B, #0B1022); }
+.laptop .lid > div i { background: #1C2550; } .laptop .lid > div i.live { background: var(--grad-warm); }
+
+/* numbers */
+.numbers .v { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.numbers > div::after { background: var(--grad); }
+
+/* changes list */
+.change .n { color: var(--p); }
+
+/* SOLEDAYO X teaser */
+.clock { background: radial-gradient(120% 100% at 50% 0%, #2A1B05, #0B0A07 70%); }
+.clock .time { background: linear-gradient(180deg, #FDE68A, #F59E0B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.clock .bar { background: var(--grad-warm); height: 4px; }
+
+/* FAQ */
+.faq summary::after { color: var(--p); }
+.faq details[open] summary { color: var(--p); }
+
+/* call to action: a coloured band */
+.cta { background: var(--grad); border: 0; color: #fff; box-shadow: 0 30px 80px var(--glow); }
+.cta::before { background: radial-gradient(40% 80% at 90% 10%, rgba(255,255,255,.25), transparent 70%); animation: aurora 12s ease-in-out infinite alternate; inset: 0; }
+.cta::after { display: none; }
+.cta .kicker, .cta .muted, .cta h2 { color: #fff; } .cta .kicker::before { background: #fff; } .cta .muted { opacity: .85; }
+.cta .btn-gold { background: #fff; color: var(--p-strong); box-shadow: 0 10px 30px rgba(0,0,0,.2); } .cta .btn-gold:hover { color: var(--p2); }
+.cta .btn-line { border-color: rgba(255,255,255,.5); color: #fff; } .cta .btn-line:hover { background: rgba(255,255,255,.15); color: #fff; border-color: #fff; }
+
+/* pricing, downloads, help, library */
+.plan.featured { border-color: transparent; box-shadow: 0 0 0 2px var(--p), 0 24px 60px var(--glow); background: linear-gradient(180deg, var(--p-soft), var(--card) 40%); }
+.plan ul li::before { color: #10B981; }
+.dl-link:hover { border-color: var(--p-line); color: var(--p); }
+.guide-link:hover { border-color: var(--p-line); }
+.log .v { color: var(--p); }
+.pill-amber { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+footer { background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
+.foot a:hover { color: var(--p); }
+.credits b { color: var(--text); }

@@ -9,7 +9,7 @@
   function setTheme(t) {
     root.setAttribute('data-theme', t);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'light' ? '#FAFAFA' : '#08080A');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#F7F8FD' : '#090D1A');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
       b.innerHTML = b.innerHTML; // restart the icon animation

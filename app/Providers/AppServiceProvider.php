@@ -20,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
         // Pagination in the Bootstrap 5 look of the Velzon theme.
         Paginator::useBootstrapFive();
 
-        // @can('users.manage') and can: middleware use the Xpro roles: the super admin may do everything,
+        // @can('users.manage') and can: middleware use the SoleXpro roles: the super admin may do everything,
         // others what their roles for every programme allow (programme-only roles count in the apps).
         Gate::before(function (User $user, string $ability) {
             if (! $user->active) {

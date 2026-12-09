@@ -1,7 +1,7 @@
 <?php
 
 /*
- * SOLEDAYO Xpro sales and licensing. Prices, keys and the payment account come from .env, so they
+ * SoleXpro sales and licensing. Prices, keys and the payment account come from .env, so they
  * are never in the code.
  */
 return [
@@ -22,7 +22,7 @@ return [
 
     // What the website sells. Each has its own trial, keys (prefix), downloads and versions.
     'products' => [
-        'xpro' => ['name' => 'SOLEDAYO Xpro', 'prefix' => 'XPRO', 'what' => 'church presentation software'],
+        'xpro' => ['name' => 'SoleXpro', 'prefix' => 'XPRO', 'what' => 'church presentation software'],
         'timer' => ['name' => 'SOLEDAYO X', 'prefix' => 'SDYX', 'what' => 'service and event timer'],
     ],
 
@@ -78,4 +78,12 @@ return [
         'base' => 'https://api.paystack.co',
     ],
     'support_email' => env('XPRO_SUPPORT_EMAIL', ''),
+
+    // The website's credits line ("Developed by … · Owned by …") and community links.
+    'brand' => [
+        'developer' => env('XPRO_DEVELOPER', 'Qudroid Systems'),
+        'owner' => env('XPRO_OWNER', 'THE EXPRESSION CHURCH'),
+        'whatsapp' => env('XPRO_WHATSAPP_URL', ''),
+        'youtube' => env('XPRO_YOUTUBE_URL', ''),
+    ],
 ];

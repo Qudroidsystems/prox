@@ -1,14 +1,14 @@
-# SOLEDAYO Xpro — church server
+# SoleXpro — church server
 
-The website, the church console and the API behind **SOLEDAYO Xpro** (presentation software) and
+The website, the church console and the API behind **SoleXpro** (presentation software) and
 the **Connect** app (departments: choir, ushers, pastors).
 
 | Address | What |
 |---|---|
-| `/` | **The SOLEDAYO Xpro website**: home, pricing, downloads, buying (Paystack), customers' accounts (`/login`, `/register`, `/account`) |
-| `/console` | **The church console**: people, roles, programmes, settings, and **Xpro Sales** |
-| `/api/prox/...` | Xpro and Connect (church accounts, roles, Connect, AI) |
-| `/api/v1/...` | Xpro licences (trial, activate, check in, new versions) |
+| `/` | **The SoleXpro website**: home, pricing, downloads, buying (Paystack), customers' accounts (`/login`, `/register`, `/account`) |
+| `/console` | **The church console**: people, roles, programmes, settings, and **SoleXpro Sales** |
+| `/api/prox/...` | SoleXpro and Connect (church accounts, roles, Connect, AI) |
+| `/api/v1/...` | SoleXpro licences (trial, activate, check in, new versions) |
 
 Website customers and church staff are separate accounts: a customer can never open the console. Built for THE EXPRESSION CHURCH by Qudroid Systems,
 in loving memory of Pastor Soledayo Ilemobayo.
@@ -25,7 +25,7 @@ Velzon theme with the portal's CB UI and Apple style.
 | **Permissions** | What roles can be allowed to do, and which roles have each. |
 | **Programmes** | Sunday Service, Youth Service… A role can be given for one programme only. |
 | **Church Settings** | Name and logo. |
-| **Xpro Sales** | Licences (search, revoke, free computers, make one without payment), payments, trials, versions to download. Needs the *licences.manage* permission. |
+| **SoleXpro Sales** | Licences (search, revoke, free computers, make one without payment), payments, trials, versions to download. Needs the *licences.manage* permission. |
 | **My Account** | Details, password, signed-in devices. |
 
 A role is given **for every programme or for one**, and **optionally between two dates**
@@ -66,42 +66,42 @@ Updates: push to the repository, then *Deploy HEAD Commit*. `.env`, uploads and 
 If `/usr/local/bin/php` is not PHP 8.2 on your host, change `PHP=` in `.cpanel.yml`
 (for example `/opt/cpanel/ea-php82/root/usr/bin/php`).
 
-## The SOLEDAYO Xpro website: licences and payments
+## The SoleXpro website: licences and payments
 
 One time, on the server (cPanel › Terminal):
 
 ```bash
 php artisan xpro:keys --write     # makes the licence signing key in .env. Keep a safe copy of .env.
-php artisan xpro:public-key       # build this into Xpro (below)
+php artisan xpro:public-key       # build this into SoleXpro (below)
 ```
 
 Never change `XPRO_SIGN_SECRET` afterwards: every activated computer would stop recognising its licence.
 In `.env` also set the prices (`XPRO_PRICE_*`), the email settings (`MAIL_*`, for licence keys and
 password links) and Paystack the same way as the other portals: `PAYSTACK_ACTIVE`, `PAYSTACK_MODE`
 (`sandbox` uses `PAYSTACK_TEST_SECRET_KEY`, `live` uses `PAYSTACK_LIVE_SECRET_KEY`; `PAYSTACK_SECRET_KEY` is the
-fallback for either) and the matching public keys. The console's Xpro Sales page says when it is in test mode. In Paystack (Settings › API keys & webhooks) set the webhook
+fallback for either) and the matching public keys. The console's SoleXpro Sales page says when it is in test mode. In Paystack (Settings › API keys & webhooks) set the webhook
 to `https://<site>/paystack/webhook`.
 
-Build Xpro for this site:
+Build SoleXpro for this site:
 
 ```bash
 flutter build macos --dart-define=XPRO_LICENSE_URL=https://<site> --dart-define=XPRO_PUBLIC_KEY=<xpro:public-key>
 ```
 
-Publish installers in the console › Xpro Sales › Versions to download (upload the `.dmg`/`.exe`,
+Publish installers in the console › SoleXpro Sales › Versions to download (upload the `.dmg`/`.exe`,
 for example to `public/downloads/`, and paste the address).
 
-How it works: Xpro asks for a 30-day trial the first time it opens (once per computer). A licence
-key (Standard: 2 computers, Pro: 3, each with a year of updates) is activated in Xpro; the site
-returns a signed licence (Ed25519) that works offline, renewed when Xpro checks in (every 30 days;
+How it works: SoleXpro asks for a 30-day trial the first time it opens (once per computer). A licence
+key (Standard: 2 computers, Pro: 3, each with a year of updates) is activated in SoleXpro; the site
+returns a signed licence (Ed25519) that works offline, renewed when SoleXpro checks in (every 30 days;
 up to 180 days offline). Customers move a licence by removing a computer in their account.
 
 **SOLEDAYO X (the timer) is sold separately** on the same site (`/soledayo-x`): its own prices
-(`XPRO_PRICE_TIMER_*`), its own 30-day trial, keys starting `SDYX-` (Xpro keys start `XPRO-`), and its
+(`XPRO_PRICE_TIMER_*`), its own 30-day trial, keys starting `SDYX-` (SoleXpro keys start `XPRO-`), and its
 own versions to download. The apps say which one they are (`"product": "xpro"` or `"timer"`), so a
-timer key never activates Xpro and the other way round.
+timer key never activates SoleXpro and the other way round.
 
-## Sign in from Xpro
+## Sign in from SoleXpro
 
 Top bar › **Church account** › server `prox.yourchurch.org`, your email and password.
 

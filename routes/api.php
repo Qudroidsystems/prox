@@ -38,7 +38,7 @@ Route::prefix('prox')->group(function () {
         Route::patch('programs/{program}', [Api::class, 'saveProgram']);
         Route::delete('programs/{program}', [Api::class, 'deleteProgram']);
 
-        // SOLEDAYO Connect (phones) and the Xpro inbox
+        // SOLEDAYO Connect (phones) and the SoleXpro inbox
         Route::prefix('connect')->group(function () {
             Route::get('home', [Connect::class, 'home']);
             Route::get('live', [Connect::class, 'live']);
@@ -67,7 +67,7 @@ Route::prefix('prox')->group(function () {
     });
 });
 
-// SOLEDAYO Xpro licences:  https://<site>/api/v1/...  (the trial, activating a key, checking in, new versions)
+// SoleXpro licences:  https://<site>/api/v1/...  (the trial, activating a key, checking in, new versions)
 Route::prefix('v1')->middleware('throttle:30,1')->group(function () {
     Route::post('trial', [Licences::class, 'trial']);
     Route::post('activate', [Licences::class, 'activate']);

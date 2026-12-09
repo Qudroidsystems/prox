@@ -3,7 +3,7 @@
 <div class="main-content"><div class="page-content"><div class="container-fluid">
 
     <x-cb.hero title="Programmes" icon="ri-calendar-event-line"
-               subtitle="Services and events. A role can be given for one programme only, for example the Youth Service media team. Xpro operators choose the programme they are running.">
+               subtitle="Services and events. A role can be given for one programme only, for example the Youth Service media team. SoleXpro operators choose the programme they are running.">
         <x-slot:actions>
             <button class="cb-hero-btn" data-bs-toggle="modal" data-bs-target="#programModal" data-program='{"id":null,"name":"","description":"","active":true}'><i class="ri-add-line"></i>New programme</button>
         </x-slot:actions>
@@ -45,7 +45,7 @@
         <div class="modal-body">
             <div class="mb-3"><label class="form-label">Name</label><input name="name" class="form-control" required maxlength="120" placeholder="Sunday Service"></div>
             <div class="mb-3"><label class="form-label">Notes <span class="small text-muted">(optional)</span></label><input name="description" class="form-control" maxlength="255"></div>
-            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="active" value="1" id="progActive"><label class="form-check-label" for="progActive">Running (shown in Xpro)</label></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="active" value="1" id="progActive"><label class="form-check-label" for="progActive">Running (shown in SoleXpro)</label></div>
         </div>
         <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save</button></div>
     </form></div>

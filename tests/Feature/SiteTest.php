@@ -22,7 +22,7 @@ class SiteTest extends TestCase
     public function test_public_pages_render(): void
     {
         Release::create(['product' => 'xpro', 'platform' => 'macos', 'version' => '1.0.0', 'url' => 'https://x.test/a.dmg', 'published' => true]);
-        $this->get('/')->assertOk()->assertSee('SOLEDAYO');
+        $this->get('/')->assertOk()->assertSee('SoleXpro');
         $this->get('/pricing')->assertOk()->assertSee('Download the free trial')->assertSee('Version 1.0.0')->assertSee('Coming soon');
         $this->get('/download/mac')->assertRedirect('https://x.test/a.dmg');
         $this->get('/download/windows')->assertRedirect();
@@ -59,7 +59,7 @@ class SiteTest extends TestCase
         $c = Customer::factory()->create(['email' => 'pastor@x.test']);
         Licensing::create($c, 'pro');
         foreach (['/console/sales', '/console/sales/licences', '/console/sales/payments', '/console/sales/trials', '/console/sales/versions'] as $p) {
-            $this->actingAs($admin)->get($p)->assertOk()->assertSee('SOLEDAYO');
+            $this->actingAs($admin)->get($p)->assertOk()->assertSee('SoleXpro');
         }
         $this->actingAs($admin)->get('/console/dashboard')->assertSee(route('sales.overview'), false);
         $this->actingAs($admin)->post(route('sales.licences.issue'), ['email' => 'pastor@x.test', 'plan' => 'standard', 'note' => 'gift'])->assertRedirect();

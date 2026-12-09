@@ -3,9 +3,9 @@
 
 <head>
     <meta charset="utf-8">
-    <title>{{ $pagetitle ?? 'SOLEDAYO Xpro' }} | {{ \App\Support\Church::name() }}</title>
+    <title>{{ $pagetitle ?? 'SoleXpro' }} | {{ \App\Support\Church::name() }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="SOLEDAYO Xpro church server" name="description">
+    <meta content="SoleXpro church server" name="description">
     <meta content="" name="author">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -387,7 +387,7 @@
                     <span class="d-inline-flex align-items-center gap-2 py-3">
                         <img src="{{ $churchLogo ?? asset('images/prox-mark.svg') }}" alt="" style="height:38px;width:auto;border-radius:10px;object-fit:contain;">
                         <span class="text-start lh-sm">
-                            <span class="d-block fw-bold text-white" style="font-size:15px;letter-spacing:.2px;">SOLEDAYO Xpro</span>
+                            <span class="d-block fw-bold text-white" style="font-size:15px;letter-spacing:.2px;">SoleXpro</span>
                             <span class="d-block text-white-50 text-truncate" style="font-size:11px;max-width:150px;">{{ $churchName }}</span>
                         </span>
                     </span>
@@ -571,7 +571,7 @@
             <div class="row">
                 <div class="col-sm-6">
                     {{ now()->year }} © {{ \App\Support\Church::name() }}
-                    <span class="text-muted">· SOLEDAYO Xpro, in loving memory of Pastor Soledayo Ilemobayo</span>
+                    <span class="text-muted">· SoleXpro, in loving memory of Pastor Soledayo Ilemobayo</span>
                 </div>
                 <div class="col-sm-6">
                     <div class="text-sm-end">

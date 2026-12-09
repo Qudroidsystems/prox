@@ -13,7 +13,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * What SOLEDAYO Xpro and the SOLEDAYO X timer ask this site: start the free trial, activate a licence key on this computer,
+ * What SoleXpro and the SOLEDAYO X timer ask this site: start the free trial, activate a licence key on this computer,
  * free the computer's place, check in now and then, and whether a newer version is out.
  * Every answer about a licence or trial carries a signed token the app keeps and checks offline.
  */
@@ -24,7 +24,7 @@ class LicenseApiController extends Controller
         abort(response()->json(['error' => $code, 'message' => $message], $status));
     }
 
-    /** The computer, and which app is asking ('xpro' when an older Xpro does not say). */
+    /** The computer, and which app is asking ('xpro' when an older SoleXpro does not say). */
     private function machine(Request $r): array
     {
         $d = $r->validate([

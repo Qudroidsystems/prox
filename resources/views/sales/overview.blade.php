@@ -1,11 +1,11 @@
-@extends('layouts.master', ['pagetitle' => 'Xpro Sales'])
+@extends('layouts.master', ['pagetitle' => 'SoleXpro Sales'])
 @section('content')
 <div class="main-content"><div class="page-content"><div class="container-fluid">
-    <x-cb.hero title="SOLEDAYO sales" icon="ri-shopping-bag-3-line" subtitle="SOLEDAYO Xpro and the SOLEDAYO X timer: licences sold on the website, payments, free trials and the versions people download." />
+    <x-cb.hero title="SOLEDAYO sales" icon="ri-shopping-bag-3-line" subtitle="SoleXpro and the SOLEDAYO X timer: licences sold on the website, payments, free trials and the versions people download." />
     @include('sales.tabs')
 
     @unless (\App\Support\Signer::enabled())
-        <div class="alert alert-danger">Licences cannot be signed yet: run <code>php artisan xpro:keys --write</code> on the server, then build the public key into Xpro.</div>
+        <div class="alert alert-danger">Licences cannot be signed yet: run <code>php artisan xpro:keys --write</code> on the server, then build the public key into SoleXpro.</div>
     @endunless
     @if (\App\Support\Paystack::problem())
         <div class="alert alert-warning">{{ \App\Support\Paystack::problem() }}</div>

@@ -40,7 +40,7 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        // Customers of the SOLEDAYO Xpro website (buying and managing licences).
+        // Customers of the SoleXpro website (buying and managing licences).
         'customer' => [
             'driver' => 'session',
             'provider' => 'customers',

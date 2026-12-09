@@ -1,45 +1,46 @@
-@extends('site.layout', ['title' => 'Pricing and download'])
+@extends('site.layout', ['title' => 'Pricing', 'description' => 'SoleXpro licences: pay once, with a year of updates.'])
 @section('content')
-<section id="download" class="wrap" style="padding-top: 24px">
-    <h1>Download the free trial</h1>
-    <p class="lead">Every feature for {{ config('xpro.trial_days') }} days. The trial starts when you first open Xpro. Buy any time and activate the same app.</p>
-    <div class="row" style="margin-top: 20px">
-        @foreach ([['mac', 'Mac', $mac, 'macOS 11 or later · Apple silicon and Intel', '.dmg'], ['windows', 'Windows', $windows, 'Windows 10 and 11 · 64-bit', '.exe']] as [$slug, $name, $rel, $req, $ext])
-            <div class="card" style="flex: 1 1 420px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
-                <div style="flex: 1 1 200px">
-                    <div style="font-size: 20px; font-weight: 600">{{ $name }}</div>
-                    <div class="dim" style="font-size: 14px">{{ $req }}@if ($rel) · Version {{ $rel->version }}@endif</div>
-                </div>
-                @if ($rel)
-                    <a class="btn btn-gold" href="{{ route('download', $slug) }}">Download {{ $ext }}</a>
-                @else
-                    <span class="pill pill-amber">Coming soon</span>
-                @endif
-            </div>
-        @endforeach
+<section class="hero" style="padding-bottom: 20px">
+    <div class="wrap">
+        <span class="eyebrow">Pay once · keep it</span>
+        <h1 style="font-size: 60px">Simple pricing for every church</h1>
+        <p class="lead">Each licence is yours to keep and includes a year of new versions. Renew updates when you want them; SoleXpro keeps working either way.</p>
     </div>
-    <p class="dim" style="font-size: 14px">Also free: the SOLEDAYO Connect app for the choir, ushers and pastor, and the church server for your own hosting.</p>
 </section>
 
-<section class="wrap">
-    <h2>Buy SOLEDAYO Xpro</h2>
-    <p class="lead" style="margin-bottom: 24px">Pay once and keep it. Each licence includes a year of updates; renew for more.</p>
-    <div class="grid3">
-        @foreach ($plans as $key => $p)
-            @include('site.plan-card', ['key' => $key, 'p' => $p])
-        @endforeach
+<section style="padding-top: 20px">
+    <div class="wrap">
+        <div class="grid3">
+            @foreach ($plans as $key => $p)
+                @include('site.plan-card', ['key' => $key, 'p' => $p])
+            @endforeach
+        </div>
+        <p class="dim" style="font-size: 14px; margin-top: 18px">Pay by card, bank transfer or USSD in naira through Paystack, or by international card in dollars. Your licence key arrives by email straight away and stays in your account.</p>
     </div>
-    <p class="dim" style="font-size: 14px; margin-top: 16px">Looking for the service timer? <a href="{{ route('timer') }}">SOLEDAYO X</a> is sold separately.</p>
-    <p class="dim" style="font-size: 14px; margin-top: 4px">Pay by card, bank transfer or USSD in naira through Paystack; international cards in dollars. Your licence key arrives by email straight away.</p>
 </section>
 
-<section id="faq" class="wrap">
-    <h2 style="font-size: 30px; margin-bottom: 18px">Questions</h2>
-    <div class="grid2">
-        <div><h3>What happens when the trial ends?</h3><p class="muted">Nothing is lost. You can still open and prepare everything; the screens show a watermark until you activate a licence.</p></div>
-        <div><h3>Does it need the internet on Sunday?</h3><p class="muted">No. Activation needs the internet once; after that Xpro checks in now and then when it can, and keeps working offline.</p></div>
-        <div><h3>We changed laptops. Do we pay again?</h3><p class="muted">No. Remove the old computer in your account (or deactivate it in Xpro) and activate the new one.</p></div>
-        <div><h3>Mac and Windows on one licence?</h3><p class="muted">Yes. A licence counts computers, whichever system they run.</p></div>
+<section id="download" style="padding-top: 10px">
+    <div class="wrap" style="text-align: center">
+        <span class="kicker">Try it first</span>
+        <h2>Download the free trial</h2>
+        <p class="lead" style="max-width: 640px; margin: 0 auto">Every feature for {{ config('xpro.trial_days') }} days. The trial starts the first time you open SoleXpro. @if ($version)Version {{ $version }}.@endif</p>
+        @include('site.partials.os-buttons', ['product' => 'xpro'])
+        <p class="dim" style="font-size: 14px; margin-top: 18px">Looking for the service timer? <a href="{{ route('timer') }}">SOLEDAYO X</a> is sold separately.</p>
+    </div>
+</section>
+
+<section id="faq">
+    <div class="wrap" style="max-width: 920px">
+        <span class="kicker">Questions</span>
+        <h2 style="margin-bottom: 22px">About buying</h2>
+        @include('site.partials.faq', ['faq' => [
+            ['What happens when the trial ends?', 'Nothing is lost. You can still open and prepare everything; the screens show a watermark until you activate a licence.'],
+            ['Does it need the internet on Sunday?', 'No. Activation needs the internet once; after that SoleXpro checks in now and then when it can, and keeps working offline.'],
+            ['We changed laptops. Do we pay again?', 'No. Remove the old computer in your account (or deactivate it in SoleXpro) and activate the new one.'],
+            ['Mac and Windows on one licence?', 'Yes. A licence counts computers, whichever system they run.'],
+            ['What does renewing updates give?', 'Another year of new versions from the day your updates end (or from today if they have already ended). Your licence keeps working without it.'],
+            ['Do you have a discount code?', 'If you were given one, enter it on the checkout page before paying.'],
+        ]])
     </div>
 </section>
 @endsection

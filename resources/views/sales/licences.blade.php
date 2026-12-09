@@ -1,7 +1,7 @@
 @extends('layouts.master', ['pagetitle' => 'Licences'])
 @section('content')
 <div class="main-content"><div class="page-content"><div class="container-fluid">
-    <x-cb.hero title="Licences" icon="ri-key-2-line" subtitle="Every licence key for SOLEDAYO Xpro and the SOLEDAYO X timer: who has it and how many computers use it." />
+    <x-cb.hero title="Licences" icon="ri-key-2-line" subtitle="Every licence key for SoleXpro and the SOLEDAYO X timer: who has it and how many computers use it." />
     @include('sales.tabs')
 
     <x-cb.card title="Make a licence without payment" icon="ri-gift-line">

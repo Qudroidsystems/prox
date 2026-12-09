@@ -3,7 +3,7 @@
 <div class="main-content"><div class="page-content"><div class="container-fluid">
 
     <x-cb.hero title="People" icon="ri-team-line"
-               subtitle="Everyone who signs in to Xpro or the Connect app. Give each person roles: for every programme or just one, and for a time if you like.">
+               subtitle="Everyone who signs in to SoleXpro or the Connect app. Give each person roles: for every programme or just one, and for a time if you like.">
         <x-slot:pills>
             <span class="cb-meta-pill"><i class="ri-user-line"></i>{{ $counts['all'] }} people</span>
             <span class="cb-meta-pill"><i class="ri-checkbox-circle-line"></i>{{ $counts['active'] }} can sign in</span>

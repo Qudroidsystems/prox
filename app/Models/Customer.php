@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-/** A customer of the SOLEDAYO Xpro website (usually a church's media lead). Separate from the church console's staff accounts. */
+/** A customer of the SoleXpro website (usually a church's media lead). Separate from the church console's staff accounts. */
 class Customer extends Authenticatable
 {
     use HasFactory, Notifiable;

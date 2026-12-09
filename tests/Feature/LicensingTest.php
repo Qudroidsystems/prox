@@ -181,7 +181,7 @@ class LicensingTest extends TestCase
 
     public function test_the_timer_is_a_separate_product(): void
     {
-        // Its own trial: trying the timer does not use up the Xpro trial on the same computer.
+        // Its own trial: trying the timer does not use up the SoleXpro trial on the same computer.
         $x = $this->postJson('/api/v1/trial', ['machine' => self::M1])->assertOk()->json('token');
         $this->travel(40)->days();
         $t = $this->postJson('/api/v1/trial', ['machine' => self::M1, 'product' => 'timer'])->assertOk()->json();
@@ -190,7 +190,7 @@ class LicensingTest extends TestCase
         $this->assertSame('xpro', Signer::verify($x, $this->pk)['product']);
         $this->assertSame(0, $this->postJson('/api/v1/trial', ['machine' => self::M1])->json('days_left'));
 
-        // Timer keys start SDYX and only work in the timer; Xpro keys only in Xpro.
+        // Timer keys start SDYX and only work in the timer; SoleXpro keys only in SoleXpro.
         $timer = $this->license('timer');
         $xpro = $this->license('standard');
         $this->assertStringStartsWith('SDYX-', $timer->key);
@@ -224,7 +224,7 @@ class LicensingTest extends TestCase
         $this->get('/download/mac')->assertRedirect('https://x.test/x.dmg');
         $this->getJson('/api/v1/releases/latest?platform=macos&product=timer')->assertJson(['version' => '2.1.0']);
         $this->getJson('/api/v1/releases/latest?platform=macos')->assertJson(['version' => '1.0.0']);
-        $this->get('/soledayo-x')->assertOk()->assertSee('SOLEDAYO X keeps every service on time')->assertSee('Version 2.1.0')->assertSee('₦60,000');
+        $this->get('/soledayo-x')->assertOk()->assertSee('keeps every service')->assertSee('v2.1.0')->assertSee('₦60,000');
         $this->get('/pricing')->assertOk()->assertDontSee('₦60,000');
     }
 

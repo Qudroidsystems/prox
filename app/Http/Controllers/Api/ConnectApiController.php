@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * SOLEDAYO Connect: phones send songs and announcements to the media team, the team chats, and
- * everyone can follow what is on the screens. Xpro (on the operator's laptop) reads the inbox,
+ * everyone can follow what is on the screens. SoleXpro (on the operator's laptop) reads the inbox,
  * shares its song titles and sends what is live.
  */
 class ConnectApiController extends Controller
@@ -77,7 +77,7 @@ class ConnectApiController extends Controller
         return response()->json(['live' => $this->livePayload()]);
     }
 
-    /** Xpro sends what is on the screens (only words and references, never pictures). */
+    /** SoleXpro sends what is on the screens (only words and references, never pictures). */
     public function setLive(Request $r): JsonResponse
     {
         $this->allow($r, 'live.control');
@@ -100,7 +100,7 @@ class ConnectApiController extends Controller
         return response()->json(['ok' => true]);
     }
 
-    // ================================================================ songs from the Xpro library
+    // ================================================================ songs from the SoleXpro library
 
     public function songs(Request $r): JsonResponse
     {
@@ -111,7 +111,7 @@ class ConnectApiController extends Controller
         return response()->json(['songs' => $songs]);
     }
 
-    /** Xpro replaces the list with its library's titles. */
+    /** SoleXpro replaces the list with its library's titles. */
     public function shareSongs(Request $r): JsonResponse
     {
         $this->allow($r, 'songs.edit', 'inbox.review');

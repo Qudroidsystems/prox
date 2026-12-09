@@ -2,7 +2,7 @@
 <html lang="en" data-layout="vertical" data-bs-theme="light">
 <head>
     <meta charset="utf-8">
-    <title>Set up | SOLEDAYO Xpro</title>
+    <title>Set up | SoleXpro</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="{{ asset('theme/layouts/assets/images/favicon.ico') }}">
     <script src="{{ asset('theme/layouts/assets/js/layout.js') }}"></script>
@@ -25,7 +25,7 @@
 <body class="cb-ui">
 <div class="setup-wrap">
     <div class="setup-card">
-        <x-cb.hero title="Welcome to SOLEDAYO Xpro" icon="ri-church-line"
+        <x-cb.hero title="Welcome to SoleXpro" icon="ri-church-line"
                    subtitle="This is the church server. Create the super admin account: the person who adds everyone else and gives them roles." />
 
         <x-cb.card title="Create the super admin" icon="ri-shield-star-line">
@@ -33,7 +33,7 @@
                 <li><b>1</b> Super admin</li>
                 <li><b>2</b> Add people</li>
                 <li><b>3</b> Give roles</li>
-                <li><b>4</b> Sign in from Xpro</li>
+                <li><b>4</b> Sign in from SoleXpro</li>
             </ul>
 
             @include('layouts.inc.flash')
@@ -67,7 +67,7 @@
             </form>
         </x-cb.card>
 
-        <p class="text-center text-muted small mt-3">SOLEDAYO Xpro · in loving memory of Pastor Soledayo Ilemobayo · Qudroid Systems</p>
+        <p class="text-center text-muted small mt-3">SoleXpro · in loving memory of Pastor Soledayo Ilemobayo · Qudroid Systems</p>
     </div>
 </div>
 <script src="{{ asset('theme/layouts/assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>

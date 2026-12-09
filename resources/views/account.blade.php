@@ -29,7 +29,7 @@
                         <div class="col-sm-6"><label class="form-label">New password</label><input name="password" type="password" class="form-control" required minlength="8" autocomplete="new-password"></div>
                         <div class="col-sm-6"><label class="form-label">New password again</label><input name="password_confirmation" type="password" class="form-control" required minlength="8" autocomplete="new-password"></div>
                     </div>
-                    <p class="small text-muted">Your apps (Xpro, Connect) will ask you to sign in again.</p>
+                    <p class="small text-muted">Your apps (SoleXpro, Connect) will ask you to sign in again.</p>
                     <button class="btn btn-primary">Change password</button>
                 </x-cb.card>
             </form>
@@ -54,7 +54,7 @@
                         <form method="POST" action="{{ route('account.device', $d->id) }}">@csrf @method('DELETE')<button class="action-btn btn-danger-soft">Sign out</button></form>
                     </div>
                 @empty
-                    <div class="empty-state"><i class="ri-smartphone-line"></i><h6>No apps signed in</h6><p>Sign in from SOLEDAYO Xpro to see it here.</p></div>
+                    <div class="empty-state"><i class="ri-smartphone-line"></i><h6>No apps signed in</h6><p>Sign in from SoleXpro to see it here.</p></div>
                 @endforelse
             </x-cb.card>
         </div>

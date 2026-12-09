@@ -1,6 +1,6 @@
 <?php
 
-// SOLEDAYO Xpro: what roles can be allowed to do. The apps read this list from the server
+// SoleXpro: what roles can be allowed to do. The apps read this list from the server
 // (GET /api/prox/permissions), so a permission added here appears in every role editor by itself.
 // Run `php artisan prox:sync` (or open the site once) after changing it.
 
@@ -18,7 +18,7 @@ return [
             'themes.edit' => 'Create and change slide themes',
             'outputs.manage' => 'Open, close and set up output screens',
             'led.control' => 'Control the LED wall and its zones',
-            'timer.control' => 'Control the SOLEDAYO X timer from Xpro',
+            'timer.control' => 'Control the SOLEDAYO X timer from SoleXpro',
             'stage.message' => 'Send messages to the stage display',
         ],
         'Departments' => [
@@ -35,7 +35,12 @@ return [
             'roles.manage' => 'Create roles and choose their permissions',
             'programs.manage' => 'Create programmes (services, events)',
             'settings.manage' => 'Change the church name and server settings',
-            'licences.manage' => 'SOLEDAYO Xpro sales: licences, payments, trials and versions to download',
+            'licences.manage' => 'SoleXpro sales: licences, payments, trials and versions to download',
+        ],
+        'Website' => [
+            'website.manage' => 'Website: help guides, the downloads library and the contact messages',
+            'insights.view' => 'See the numbers: downloads, computers, trials, AI use and crash reports',
+            'audit.view' => 'See the log of what staff changed in the console',
         ],
     ],
 

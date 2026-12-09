@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** A line in the team chat (pastor, media team, departments; Xpro itself as "Xpro"). */
+/** A line in the team chat (pastor, media team, departments; SoleXpro itself as "SoleXpro"). */
 class ConnectMessage extends Model
 {
     public const UPDATED_AT = null;

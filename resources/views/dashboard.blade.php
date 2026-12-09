@@ -3,7 +3,7 @@
 <div class="main-content"><div class="page-content"><div class="container-fluid">
 
     <x-cb.hero :title="'Welcome, ' . \Illuminate\Support\Str::before($me->name, ' ')" icon="ri-church-line"
-               :subtitle="\App\Support\Church::name() . ' · the SOLEDAYO Xpro church server: accounts, roles and programmes for the media team, choir, ushers and pastors.'">
+               :subtitle="\App\Support\Church::name() . ' · the SoleXpro church server: accounts, roles and programmes for the media team, choir, ushers and pastors.'">
         <x-slot:pills>
             @foreach($myRoles as $r)
                 <span class="cb-meta-pill"><i class="ri-shield-user-line"></i>{{ $r['name'] }}</span>
@@ -21,14 +21,14 @@
         <div class="col-6 col-xl"><x-cb.stat label="People" :value="$stats['people']" icon="ri-team-line" accent="teal" :hint="$stats['active'] . ' can sign in'" /></div>
         <div class="col-6 col-xl"><x-cb.stat label="Roles" :value="$stats['roles']" icon="ri-shield-user-line" accent="violet" /></div>
         <div class="col-6 col-xl"><x-cb.stat label="Programmes running" :value="$stats['programs']" icon="ri-calendar-event-line" accent="sky" /></div>
-        <div class="col-6 col-xl"><x-cb.stat label="Apps used today" :value="$stats['devices']" icon="ri-smartphone-line" accent="green" hint="Xpro laptops and phones" /></div>
+        <div class="col-6 col-xl"><x-cb.stat label="Apps used today" :value="$stats['devices']" icon="ri-smartphone-line" accent="green" hint="SoleXpro laptops and phones" /></div>
     </div>
 
     <div class="row g-4">
         <div class="col-lg-7">
             <x-cb.card title="Signed in lately" icon="ri-login-circle-line" :flush="true">
                 @if($signedIn->isEmpty())
-                    <div class="empty-state"><i class="ri-user-smile-line"></i><h6>Nobody yet</h6><p>When people sign in to Xpro or the Connect app, they appear here.</p></div>
+                    <div class="empty-state"><i class="ri-user-smile-line"></i><h6>Nobody yet</h6><p>When people sign in to SoleXpro or the Connect app, they appear here.</p></div>
                 @else
                 <table class="cb-table stack">
                     <thead><tr><th>Name</th><th>Roles</th><th>Last signed in</th></tr></thead>
@@ -70,12 +70,12 @@
 
         <div class="col-lg-5">
             <x-cb.card title="Connect the apps" icon="ri-links-line">
-                <p class="small text-muted mb-2">In <b>SOLEDAYO Xpro</b>, press <b>Church account</b> in the top bar and type this server address:</p>
+                <p class="small text-muted mb-2">In <b>SoleXpro</b>, press <b>Church account</b> in the top bar and type this server address:</p>
                 <div class="input-group mb-3">
                     <input class="form-control" id="serverAddress" value="{{ preg_replace('#^https?://#', '', url('/')) }}" readonly>
                     <button class="btn btn-outline-secondary" type="button" onclick="navigator.clipboard.writeText(document.getElementById('serverAddress').value);this.innerHTML='<i class=\'ri-check-line\'></i> Copied'"><i class="ri-file-copy-line"></i> Copy</button>
                 </div>
-                <div class="cb-banner info mb-0"><i class="ri-information-line"></i><div>Each person signs in with their own email and password. What they can do in Xpro follows their roles on this server.</div></div>
+                <div class="cb-banner info mb-0"><i class="ri-information-line"></i><div>Each person signs in with their own email and password. What they can do in SoleXpro follows their roles on this server.</div></div>
             </x-cb.card>
 
             <x-cb.card title="My devices" icon="ri-device-line" :count="$myDevices->count()">

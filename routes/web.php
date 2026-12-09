@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Console\GuideController;
 use App\Http\Controllers\Console\SalesController;
+use App\Http\Controllers\Console\TicketController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstallController;
@@ -12,7 +14,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Route;
 
-// The SOLEDAYO Xpro website is at the root of the domain: routes/site.php.
+// The SoleXpro website is at the root of the domain: routes/site.php.
 require __DIR__.'/site.php';
 
 // The church console: /console/...
@@ -64,7 +66,7 @@ Route::middleware('installed')->group(function () {
             Route::delete('/programmes/{program}', [ProgramController::class, 'destroy'])->name('programs.destroy');
         });
 
-        // SOLEDAYO Xpro sales: licences, payments, trials and the versions on the website.
+        // SoleXpro sales: licences, payments, trials and the versions on the website.
         Route::middleware('can:licences.manage')->prefix('sales')->name('sales.')->group(function () {
             Route::get('/', [SalesController::class, 'dashboard'])->name('overview');
             Route::get('/licences', [SalesController::class, 'licenses'])->name('licences');
@@ -75,7 +77,21 @@ Route::middleware('installed')->group(function () {
             Route::get('/trials', [SalesController::class, 'trials'])->name('trials');
             Route::get('/versions', [SalesController::class, 'releases'])->name('versions');
             Route::post('/versions', [SalesController::class, 'addRelease'])->name('versions.add');
+            Route::put('/versions/{release}', [SalesController::class, 'updateRelease'])->name('versions.update');
             Route::post('/versions/{release}/toggle', [SalesController::class, 'toggleRelease'])->name('versions.toggle');
+        });
+
+        // The website: help guides and messages from the contact page.
+        Route::middleware('can:website.manage')->group(function () {
+            Route::get('/guides', [GuideController::class, 'index'])->name('guides.index');
+            Route::post('/guides', [GuideController::class, 'store'])->name('guides.store');
+            Route::get('/guides/{guide:id}', [GuideController::class, 'edit'])->name('guides.edit');
+            Route::put('/guides/{guide:id}', [GuideController::class, 'update'])->name('guides.update');
+            Route::delete('/guides/{guide:id}', [GuideController::class, 'destroy'])->name('guides.destroy');
+            Route::get('/messages', [TicketController::class, 'index'])->name('tickets.index');
+            Route::get('/messages/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
+            Route::post('/messages/{ticket}/reply', [TicketController::class, 'reply'])->name('tickets.reply');
+            Route::post('/messages/{ticket}/status', [TicketController::class, 'status'])->name('tickets.status');
         });
 
         Route::middleware('can:settings.manage')->group(function () {

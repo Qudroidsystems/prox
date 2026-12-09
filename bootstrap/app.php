@@ -29,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'active' => \App\Http\Middleware\EnsureAccountActive::class,
             'installed' => \App\Http\Middleware\EnsureInstalled::class,
+            'count' => \App\Http\Middleware\CountVisit::class,
         ]);
         // Website customers sign in at /login; church staff at /console/login.
         $middleware->redirectGuestsTo(fn (Request $r) => $r->is('console*') ? route('login') : route('site.login'));

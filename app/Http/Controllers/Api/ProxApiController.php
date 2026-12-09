@@ -19,7 +19,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 /**
- * The API the SOLEDAYO apps use (Xpro on the laptops, Connect on phones): https://<site>/api/prox/...
+ * The API the SOLEDAYO apps use (SoleXpro on the laptops, Connect on phones): https://<site>/api/prox/...
  * Same addresses and answers as the first plain-PHP server, so the apps did not change.
  */
 class ProxApiController extends Controller
@@ -44,7 +44,7 @@ class ProxApiController extends Controller
     {
         return response()->json([
             'ok' => true,
-            'app' => 'SOLEDAYO Xpro server',
+            'app' => 'SoleXpro server',
             'version' => config('prox.version'),
             'installed' => Church::installed(),
             'church' => Church::name(),

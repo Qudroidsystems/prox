@@ -10,7 +10,7 @@ class Church
 {
     public static function name(): string
     {
-        return self::safe(fn () => Setting::get('church_name')) ?: config('app.name', 'SOLEDAYO Xpro');
+        return self::safe(fn () => Setting::get('church_name')) ?: config('app.name', 'SoleXpro');
     }
 
     public static function logoUrl(): ?string

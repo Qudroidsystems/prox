@@ -21,7 +21,7 @@ class Licensing
 
     public static function productName(string $product): string
     {
-        return config("xpro.products.$product.name", 'SOLEDAYO Xpro');
+        return config("xpro.products.$product.name", 'SoleXpro');
     }
 
     /** The plans of one product, without or with only renewals. */

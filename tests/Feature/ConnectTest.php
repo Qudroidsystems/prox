@@ -37,7 +37,7 @@ class ConnectTest extends TestCase
         $bisi = $this->person('Bisi', 'Choir Member');
         $media = $this->person('Tolu', 'Lead Operator');
 
-        // Xpro shares its library; the choir finds the song.
+        // SoleXpro shares its library; the choir finds the song.
         $this->as($media)->postJson('/api/prox/connect/songs', ['songs' => [
             ['title' => 'Way Maker', 'credit' => 'Sinach', 'parts' => '4 verses, chorus, bridge'],
             ['title' => 'Great Are You Lord'],

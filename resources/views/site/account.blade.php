@@ -54,7 +54,7 @@
             </div>
         @empty
             <div class="card">
-                <p class="muted" style="margin-top: 0">You have no licence yet. Try SOLEDAYO Xpro or the SOLEDAYO X timer free for {{ config('xpro.trial_days') }} days, then buy when you are ready.</p>
+                <p class="muted" style="margin-top: 0">You have no licence yet. Try SoleXpro or the SOLEDAYO X timer free for {{ config('xpro.trial_days') }} days, then buy when you are ready.</p>
                 <a class="btn btn-gold" href="{{ route('pricing') }}">See pricing</a>
             </div>
         @endforelse
@@ -62,8 +62,8 @@
         <div id="downloads" class="card">
             <b style="font-size: 18px">Downloads</b>
             <div class="row" style="gap: 12px; margin-top: 14px">
-                @if ($mac)<a class="btn btn-gold" href="{{ route('download', 'mac') }}">Xpro {{ $mac->version }} for Mac</a>@endif
-                @if ($windows)<a class="btn btn-gold" href="{{ route('download', 'windows') }}">Xpro {{ $windows->version }} for Windows</a>@endif
+                @if ($mac)<a class="btn btn-gold" href="{{ route('download', 'mac') }}">SoleXpro {{ $mac->version }} for Mac</a>@endif
+                @if ($windows)<a class="btn btn-gold" href="{{ route('download', 'windows') }}">SoleXpro {{ $windows->version }} for Windows</a>@endif
                 @if ($timerMac)<a class="btn btn-line" href="{{ route('timer.download', 'mac') }}">SOLEDAYO X {{ $timerMac->version }} for Mac</a>@endif
                 @if ($timerWindows)<a class="btn btn-line" href="{{ route('timer.download', 'windows') }}">SOLEDAYO X {{ $timerWindows->version }} for Windows</a>@endif
                 @if (! $mac && ! $windows && ! $timerMac && ! $timerWindows)<span class="muted">The downloads will appear here.</span>@endif

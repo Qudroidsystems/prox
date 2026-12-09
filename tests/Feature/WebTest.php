@@ -51,7 +51,7 @@ class WebTest extends TestCase
         RoleAssignment::create(['user_id' => $u->id, 'role_id' => $role->id, 'ends_at' => now()->addDays(3)]);
         $this->actingAs($admin);
         foreach (['/console/dashboard', '/console/people', '/console/people?q=tunde', '/console/roles', "/console/roles/{$role->id}", '/console/permissions', '/console/programmes', '/console/settings', '/console/account'] as $url) {
-            $this->get($url)->assertOk()->assertSee('SOLEDAYO', false);
+            $this->get($url)->assertOk()->assertSee('SoleXpro', false);
         }
         $this->get('/console/people')->assertSee('Tunde Ade')->assertSee($role->name);
         $this->get('/console/dashboard')->assertSee('Roles ending in the next 2 weeks');

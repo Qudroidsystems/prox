@@ -15,7 +15,7 @@ Artisan::command('prox:starter-roles', function () {
 })->purpose('Add the ready-made roles (Lead Operator, Pastor, Usher…)');
 
 /*
- * SOLEDAYO Xpro licences:
+ * SoleXpro licences:
  * php artisan xpro:keys --write    writes the signing secret into .env (only when none is there yet)
  * php artisan xpro:public-key      the public key to build into the app
  */
@@ -35,7 +35,7 @@ Artisan::command('xpro:keys {--write}', function () {
         $this->line("XPRO_SIGN_SECRET={$secret}");
     }
     $this->line("Public key for the app: {$public}");
-})->purpose('Make the key pair that signs SOLEDAYO Xpro licences');
+})->purpose('Make the key pair that signs SoleXpro licences');
 
 Artisan::command('xpro:public-key', function () {
     $this->line(Signer::publicKey());

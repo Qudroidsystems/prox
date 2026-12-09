@@ -1,4 +1,4 @@
-{{-- SOLEDAYO Xpro sidebar: only what the signed-in person's role allows. --}}
+{{-- SoleXpro sidebar: only what the signed-in person's role allows. --}}
 <li class="menu-title"><span>Menu</span></li>
 @php $navSection = null; @endphp
 @foreach(\App\Support\ProxNav::visible() as [$label, $route, $icon, $perm, $section])

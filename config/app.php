@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'SOLEDAYO Xpro'),
+    'name' => env('APP_NAME', 'SoleXpro'),
 
     /*
     |--------------------------------------------------------------------------

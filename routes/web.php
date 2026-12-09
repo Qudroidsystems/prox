@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Console\GuideController;
+use App\Http\Controllers\Console\InsightsController;
 use App\Http\Controllers\Console\LibraryController;
 use App\Http\Controllers\Console\SalesController;
 use App\Http\Controllers\Console\TicketController;
@@ -76,11 +77,21 @@ Route::middleware('installed')->group(function () {
             Route::post('/licences/{license}/reset', [SalesController::class, 'resetComputers'])->name('licences.reset');
             Route::get('/payments', [SalesController::class, 'orders'])->name('payments');
             Route::get('/trials', [SalesController::class, 'trials'])->name('trials');
+            Route::get('/discounts', [SalesController::class, 'coupons'])->name('coupons');
+            Route::post('/discounts', [SalesController::class, 'addCoupon'])->name('coupons.add');
+            Route::post('/discounts/{coupon}/toggle', [SalesController::class, 'toggleCoupon'])->name('coupons.toggle');
             Route::get('/versions', [SalesController::class, 'releases'])->name('versions');
             Route::post('/versions', [SalesController::class, 'addRelease'])->name('versions.add');
             Route::put('/versions/{release}', [SalesController::class, 'updateRelease'])->name('versions.update');
             Route::post('/versions/{release}/toggle', [SalesController::class, 'toggleRelease'])->name('versions.toggle');
         });
+
+        Route::middleware('can:insights.view')->group(function () {
+            Route::get('/insights', [InsightsController::class, 'index'])->name('insights');
+            Route::get('/insights/reports/{report}', [InsightsController::class, 'showReport'])->name('insights.report');
+            Route::post('/insights/reports/{report}', [InsightsController::class, 'report'])->name('insights.report.status');
+        });
+        Route::get('/audit', [InsightsController::class, 'audit'])->middleware('can:audit.view')->name('audit');
 
         // The website: help guides and messages from the contact page.
         Route::middleware('can:website.manage')->group(function () {

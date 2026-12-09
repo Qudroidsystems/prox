@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AiApiController as Ai;
 use App\Http\Controllers\Api\ConnectApiController as Connect;
+use App\Http\Controllers\Api\FeedbackApiController as Feedback;
 use App\Http\Controllers\Api\LicenseApiController as Licences;
 use App\Http\Controllers\Api\ProxApiController as Api;
 use App\Http\Controllers\Api\UpdatesApiController as Updates;
@@ -63,6 +64,10 @@ Route::prefix('prox')->group(function () {
                 Route::post('passages', [Ai::class, 'passages']);
                 Route::post('slides', [Ai::class, 'slides']);
                 Route::post('summary', [Ai::class, 'summary']);
+                Route::post('outline', [Ai::class, 'outline']);
+                Route::post('translate', [Ai::class, 'translate']);
+                Route::post('word', [Ai::class, 'word']);
+                Route::post('songs', [Ai::class, 'songs']);
             });
         });
     });
@@ -80,4 +85,7 @@ Route::prefix('v1')->middleware('throttle:30,1')->group(function () {
     Route::get('updates', [Updates::class, 'updates']);
     Route::get('library', [Updates::class, 'library']);
     Route::get('library/{slug}/download', [Updates::class, 'download'])->name('library.download');
+
+    // Crash reports, bug reports and ideas sent from inside the apps.
+    Route::post('feedback', [Feedback::class, 'store'])->middleware('throttle:10,1');
 });

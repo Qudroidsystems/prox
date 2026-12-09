@@ -11,6 +11,9 @@ use RuntimeException;
  */
 class Claude
 {
+    /** Tokens used by the last answer: ['input' => n, 'output' => n]. */
+    public static array $lastUsage = ['input' => 0, 'output' => 0];
+
     public static function enabled(): bool
     {
         return (string) config('services.anthropic.key') !== '';
@@ -22,6 +25,7 @@ class Claude
         if (! self::enabled()) {
             throw new RuntimeException('ai_off');
         }
+        self::$lastUsage = ['input' => 0, 'output' => 0];
         $res = Http::withHeaders([
             'x-api-key' => config('services.anthropic.key'),
             'anthropic-version' => '2023-06-01',
@@ -34,6 +38,7 @@ class Claude
         if (! $res->successful()) {
             throw new RuntimeException('ai_failed: ' . ($res->json('error.message') ?? $res->status()));
         }
+        self::$lastUsage = ['input' => (int) $res->json('usage.input_tokens', 0), 'output' => (int) $res->json('usage.output_tokens', 0)];
         $text = collect($res->json('content') ?? [])->where('type', 'text')->pluck('text')->implode('');
         return self::parse($text);
     }

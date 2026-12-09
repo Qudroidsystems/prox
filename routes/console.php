@@ -40,3 +40,14 @@ Artisan::command('xpro:keys {--write}', function () {
 Artisan::command('xpro:public-key', function () {
     $this->line(Signer::publicKey());
 })->purpose('Show the public key the app uses to check licences');
+
+/*
+ * Reminder emails (updates ending, trials ending). Runs every morning with Laravel's scheduler: on cPanel add one
+ * cron job:  * * * * * cd ~/prox_app && php artisan schedule:run >> /dev/null 2>&1
+ */
+Artisan::command('xpro:reminders', function () {
+    $sent = \App\Support\Reminders::send();
+    $this->info('Reminders sent: ' . collect($sent)->map(fn ($n, $k) => "$k $n")->implode(', '));
+})->purpose('Email customers whose updates or trial end soon');
+
+\Illuminate\Support\Facades\Schedule::command('xpro:reminders')->dailyAt('08:00');

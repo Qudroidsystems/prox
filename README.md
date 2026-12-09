@@ -8,7 +8,7 @@ the **Connect** app (departments: choir, ushers, pastors).
 | `/` | **The SoleXpro website**: home, pricing, downloads, buying (Paystack), customers' accounts (`/login`, `/register`, `/account`) |
 | `/console` | **The church console**: people, roles, programmes, settings, and **SoleXpro Sales** |
 | `/api/prox/...` | SoleXpro and Connect (church accounts, roles, Connect, AI) |
-| `/api/v1/...` | SoleXpro licences (trial, activate, check in, new versions) |
+| `/api/v1/...` | SoleXpro licences (trial, activate, check in), updates, the content library, crash reports |
 
 Website customers and church staff are separate accounts: a customer can never open the console. Built for THE EXPRESSION CHURCH by Qudroid Systems,
 in loving memory of Pastor Soledayo Ilemobayo.
@@ -118,3 +118,42 @@ php artisan test              # API, console, website and licences
 
 `vendor/` is committed (the host needs no composer). After changing `composer.json`, run
 `composer update` and commit `vendor/` and `composer.lock` too.
+
+## December 2026 upgrade
+
+**Website** (black, white and grey): home with download buttons per system and chip, "works with" strip,
+features, what's new (from the newest version's notes), live numbers, FAQ; plus `/downloads`, `/changelog`,
+`/library`, `/help` (guides), `/contact`, `/pricing`, `/soledayo-x`. The credits line comes from
+`XPRO_DEVELOPER` and `XPRO_OWNER`; `XPRO_WHATSAPP_URL` and `XPRO_YOUTUBE_URL` add community links.
+Screenshots: put `public/images/xpro-screenshot.png` (and `soledayo-x-screenshot.png`) to replace the drawn desk.
+
+**Console** (new pages, each behind a permission; run `php artisan prox:sync` after deploying):
+
+| Page | Permission | What |
+|---|---|---|
+| Xpro Sales › Versions | licences.manage | Chip (Apple silicon / Intel / universal), channel (everyone / beta), size, SHA-256, must-install, headline, notes, download counts |
+| Xpro Sales › Discount codes | licences.manage | % off, limited to plans, uses and an end date. 100% gives the licence without payment |
+| Insights | insights.view | Downloads, visits, computers in use by version, trial → sale, sales by month, AI use, crash and feedback reports |
+| Library | website.manage | Song packs, Bibles, themes, media the app downloads (free, or only for licensed computers) |
+| Help guides | website.manage | Markdown guides with an optional YouTube video |
+| Messages | website.manage | The contact page's messages; answers go out by email |
+| Audit log | audit.view | Who changed what (licences, versions, codes, library, guides, messages) |
+
+**API for the apps** (`/api/v1`, no sign-in):
+
+| Call | Answer |
+|---|---|
+| `GET updates?product=xpro&platform=macos&arch=arm64&version=3.4.0[&channel=beta][&key=XPRO-…]` | `update_available`, `version`, `url`, `size`, `sha256`, `mandatory`, `notes` for every version since the installed one, `covered` (false when the licence's year of updates ended; then `renew_url`) |
+| `GET library?product=xpro[&kind=songs][&q=…]` | The items, each with its `download` address |
+| `GET library/{slug}/download[?key=…&machine=…]` | The file. Licensed items need a key active on that machine (402/403 otherwise) |
+| `POST feedback` | `{kind: crash|bug|idea|praise, version, platform, os_version, machine, email, message, stack, meta}`. Crashes are grouped by their stack |
+| `GET releases/latest` | Unchanged for older apps; also takes `arch` and `channel` |
+
+**AI** (`/api/prox/ai/...`, signed in): `passages`, `slides`, `summary`, and new `outline` (sermon outline),
+`translate` (song or slide lines into another language, one for one), `word` (the Greek or Hebrew word behind
+an English word in a verse), `songs` (songs from the church's own titles for a theme). `status` now reports
+`used_today` and `daily_limit` (`AI_DAILY_LIMIT`, default 500 a day).
+
+**Reminder emails**: `php artisan xpro:reminders` emails customers 30 and 7 days before their updates end, when they
+end, and 3 days before a trial ends (once each). It runs daily at 08:00 through Laravel's scheduler; on cPanel add one
+cron job: `* * * * * cd ~/prox_app && php artisan schedule:run >> /dev/null 2>&1`.

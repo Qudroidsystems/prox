@@ -24,6 +24,8 @@ return [
     'anthropic' => [
         'key' => env('ANTHROPIC_API_KEY', ''),
         'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-5-5'),
+        // AI requests allowed per day on this server (all users together), so a stuck app cannot run up the bill.
+        'daily_limit' => (int) env('AI_DAILY_LIMIT', 500),
     ],
 
     'ses' => [

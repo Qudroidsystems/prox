@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 
+use App\Models\Coupon;
 use App\Models\License;
 use App\Models\Order;
 use App\Support\Licensing;
@@ -30,17 +31,27 @@ class BuyController extends Controller
             'product' => Licensing::productName(Licensing::productOf($plan)),
             'licenses' => $r->user('customer')->licenses()->where('status', 'active')->where('product', Licensing::productOf($plan))->get(),
             'ready' => Paystack::enabled(),
+            'coupon' => filled($r->query('coupon')) ? Coupon::usable($r->query('coupon'), $plan) : null,
+            'couponTried' => filled($r->query('coupon')),
         ]);
     }
 
     public function start(Request $r, string $plan)
     {
         $p = $this->plan($plan);
-        $d = $r->validate(['currency' => 'required|in:NGN,USD', 'license_id' => 'nullable|integer']);
-        $price = $d['currency'] === 'NGN' ? $p['ngn'] : $p['usd'];
-        if ($price <= 0) {
+        $d = $r->validate(['currency' => 'required|in:NGN,USD', 'license_id' => 'nullable|integer', 'coupon' => 'nullable|string|max:40']);
+        $full = $d['currency'] === 'NGN' ? $p['ngn'] : $p['usd'];
+        if ($full <= 0) {
             return back()->withErrors(['currency' => 'This price is not set yet. Please contact us.']);
         }
+        $coupon = null;
+        if (filled($d['coupon'] ?? null)) {
+            $coupon = Coupon::usable($d['coupon'], $plan);
+            if (! $coupon) {
+                return back()->withInput()->withErrors(['coupon' => 'That discount code is not valid for this purchase (or it has ended).']);
+            }
+        }
+        $price = $coupon ? $coupon->apply($full) : $full;
         $licenseId = null;
         if (! empty($p['renewal'])) {
             $l = License::where('customer_id', $r->user('customer')->id)->where('product', Licensing::productOf($plan))->whereKey($d['license_id'] ?? 0)->first();
@@ -49,17 +60,25 @@ class BuyController extends Controller
             }
             $licenseId = $l->id;
         }
-        if (! Paystack::enabled()) {
-            return back()->withErrors(['currency' => 'Payments are not open yet. Please contact us.']);
-        }
-        $order = Order::create([
+        $order = fn () => Order::create([
             'customer_id' => $r->user('customer')->id,
             'plan' => $plan,
             'license_id' => $licenseId,
+            'coupon_id' => $coupon?->id,
             'currency' => $d['currency'],
             'amount' => $price * 100,
+            'discount' => ($full - $price) * 100,
             'reference' => Paystack::newReference(),
         ]);
+        // A code that takes the whole price off: no payment page, the licence is made straight away.
+        if ($price === 0) {
+            Paystack::fulfil($order(), ['channel' => 'coupon']);
+            return redirect()->route('site.account')->with('notice', 'Done! Your discount code covered the whole price. Your licence key is below (and in your email).');
+        }
+        if (! Paystack::enabled()) {
+            return back()->withErrors(['currency' => 'Payments are not open yet. Please contact us.']);
+        }
+        $order = $order();
         try {
             return redirect()->away(Paystack::start($order, route('paystack.callback')));
         } catch (Throwable $e) {

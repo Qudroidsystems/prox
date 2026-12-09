@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Console;
 
 use App\Http\Controllers\Controller;
 use App\Models\Activation;
+use App\Models\Coupon;
 use App\Models\License;
 use App\Models\Order;
 use App\Models\Release;
@@ -126,6 +127,35 @@ class SalesController extends Controller
     {
         $release->update(['published' => ! $release->published]);
         Audit::log($release->published ? 'release.shown' : 'release.hidden', $release, ['version' => $release->version]);
+        return back();
+    }
+
+    public function coupons()
+    {
+        return view('sales.coupons', ['coupons' => Coupon::withCount(['orders as paid_orders' => fn ($q) => $q->where('status', 'paid')])->latest()->get()]);
+    }
+
+    public function addCoupon(Request $r)
+    {
+        $r->merge(['code' => Coupon::normalise($r->input('code'))]);
+        $d = $r->validate([
+            'code' => 'required|string|min:3|max:40|unique:coupons,code',
+            'percent_off' => 'required|integer|min:1|max:100',
+            'plans' => 'nullable|array',
+            'plans.*' => 'in:' . implode(',', array_keys(config('xpro.plans'))),
+            'max_uses' => 'nullable|integer|min:1',
+            'expires_on' => 'nullable|date|after_or_equal:today',
+            'note' => 'nullable|string|max:190',
+        ], ['code.unique' => 'That code already exists.']);
+        $c = Coupon::create($d + ['plans' => $d['plans'] ?? null]);
+        Audit::log('coupon.created', $c, ['code' => $c->code, 'percent_off' => $c->percent_off]);
+        return back()->with('success', "Code {$c->code} gives {$c->percent_off}% off.");
+    }
+
+    public function toggleCoupon(Coupon $coupon)
+    {
+        $coupon->update(['active' => ! $coupon->active]);
+        Audit::log($coupon->active ? 'coupon.on' : 'coupon.off', $coupon, ['code' => $coupon->code]);
         return back();
     }
 }

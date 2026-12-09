@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Mail\LicenseKeyMail;
 use App\Models\License;
+use App\Models\Coupon;
 use App\Models\Order;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -139,6 +140,9 @@ class Paystack
                 'license_id' => $license->id,
                 'gateway' => array_merge($o->gateway ?? [], ['paid' => array_intersect_key($gateway, array_flip(['id', 'channel', 'paid_at', 'customer']))]),
             ]);
+            if ($o->coupon_id) {
+                Coupon::whereKey($o->coupon_id)->increment('used');
+            }
             return [$license, true];
         });
         if ($done) {

@@ -4,8 +4,9 @@
     $req = ['macos' => 'macOS 11 or later', 'windows' => 'Windows 10 and 11 · 64-bit', 'linux' => 'Ubuntu 22.04 or later'];
     $slug = fn ($p) => $p === 'macos' ? 'mac' : $p;
 @endphp
-<section style="padding-bottom: 24px">
-    <div class="wrap">
+<section class="page-head" style="padding-bottom: 24px">
+    <div class="bg-grid"></div>
+    <div class="wrap reveal" style="position: relative">
         <span class="kicker">Downloads</span>
         <h1>Take it to the desk tonight</h1>
         <p class="lead" style="max-width: 680px">Pick the installer for the computer at the media desk. Every app starts with a {{ config('xpro.trial_days') }}-day trial with every feature; a licence key turns the same app into the full version.</p>
@@ -16,7 +17,7 @@
     <div class="wrap">
         @foreach ($products as $key => $p)
             @php $route = $key === 'timer' ? 'timer.download' : 'download'; $platforms = collect(['macos', 'windows', 'linux'])->filter(fn ($os) => $os !== 'linux' || ! empty($p['builds'][$os])); @endphp
-            <div class="dl-product" id="{{ $key }}">
+            <div class="dl-product reveal" id="{{ $key }}">
                 <div class="dl-head">
                     <span class="name">{{ config("xpro.products.$key.name") }}</span>
                     <span class="pill">{{ $p['version'] ? 'V' . $p['version'] : 'SOON' }}</span>
@@ -64,9 +65,9 @@
         @endforeach
 
         <div class="grid3" style="margin-top: 32px">
-            <div class="card"><span class="kicker">Mac</span><p class="muted" style="margin: 0">Open the .dmg and drag SoleXpro into Applications. Not sure which chip? Apple menu › About This Mac: "Apple M…" is Apple silicon.</p></div>
-            <div class="card"><span class="kicker">Windows</span><p class="muted" style="margin: 0">Run the installer. If Windows SmartScreen asks, choose "More info" then "Run anyway". SoleXpro updates itself when a new version is out.</p></div>
-            <div class="card"><span class="kicker">Phones</span><p class="muted" style="margin: 0">SOLEDAYO Connect and the phone remote need no download: open the address SoleXpro shows on any phone on the church Wi-Fi.</p></div>
+            <div class="card reveal"><span class="kicker">Mac</span><p class="muted" style="margin: 0">Open the .dmg and drag SoleXpro into Applications. Not sure which chip? Apple menu › About This Mac: "Apple M…" is Apple silicon.</p></div>
+            <div class="card reveal"><span class="kicker">Windows</span><p class="muted" style="margin: 0">Run the installer. If Windows SmartScreen asks, choose "More info" then "Run anyway". SoleXpro updates itself when a new version is out.</p></div>
+            <div class="card reveal"><span class="kicker">Phones</span><p class="muted" style="margin: 0">SOLEDAYO Connect and the phone remote need no download: open the address SoleXpro shows on any phone on the church Wi-Fi.</p></div>
         </div>
     </div>
 </section>

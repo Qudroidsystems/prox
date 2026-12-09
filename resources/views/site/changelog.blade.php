@@ -1,7 +1,8 @@
 @extends('site.layout', ['title' => "What's new", 'description' => 'Release notes for every version of SoleXpro and SOLEDAYO X.'])
 @section('content')
-<section style="padding-bottom: 12px">
-    <div class="wrap">
+<section class="page-head" style="padding-bottom: 12px">
+    <div class="bg-grid"></div>
+    <div class="wrap reveal" style="position: relative">
         <span class="kicker">Release notes</span>
         <h1>What's new in {{ config("xpro.products.$product.name") }}</h1>
         <div class="row" style="gap: 8px; margin-top: 18px">
@@ -14,7 +15,7 @@
 <section style="padding-top: 20px">
     <div class="wrap">
         @forelse ($entries as $e)
-            <div class="log" id="v{{ $e->version }}">
+            <div class="log reveal" id="v{{ $e->version }}">
                 <div>
                     <div class="v">v{{ $e->version }} @if ($e->channel === 'beta')<span class="pill">BETA</span>@endif</div>
                     <div class="dim" style="font-size: 14px; margin-top: 4px">{{ $e->date?->format('j F Y') }}</div>

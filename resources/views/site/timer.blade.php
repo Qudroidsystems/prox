@@ -1,24 +1,28 @@
 @extends('site.layout', ['title' => 'SOLEDAYO X timer', 'description' => 'SOLEDAYO X: a service and event timer for the screen, the pulpit and a phone remote.'])
 @section('content')
 <section class="hero">
-    <div class="wrap">
-        <span class="eyebrow"><span class="dot"></span>Service and event timer{{ $version ? ' · v' . $version : '' }}</span>
-        <h1>SOLEDAYO X keeps every service <em>on time.</em></h1>
-        <p class="lead">A countdown for the screen and the pulpit, a run sheet for every part of the service, and a phone remote, so the whole team knows how long is left. For Mac and Windows.</p>
-        <div id="download">@include('site.partials.os-buttons', ['product' => 'timer'])</div>
-        <div class="hero-note">{{ config('xpro.trial_days') }}-day free trial · no card needed</div>
-        @if (file_exists(public_path('images/soledayo-x-screenshot.png')))
-            <img class="window" src="{{ asset('images/soledayo-x-screenshot.png') }}" alt="SOLEDAYO X timer on a church screen">
-        @else
-            <div class="window" role="img" aria-label="The SOLEDAYO X countdown">
-                <div class="window-bar"><i></i><i></i><i></i><span class="t">SOLEDAYO X · SUNDAY SERVICE</span></div>
-                <div style="padding: 60px 20px; text-align: center; background: #000">
-                    <div class="mono dim">Sermon</div>
-                    <div style="font-size: 140px; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums">24:59</div>
-                    <div class="mono dim" style="margin-top: 10px">Next · Altar call</div>
+    <div class="bg-grid"></div><div class="bg-light"></div>
+    <div class="wrap hero-in">
+        <div>
+            <span class="eyebrow reveal"><span class="dot"></span>Service and event timer{{ $version ? ' · v' . $version : '' }}</span>
+            <h1 class="reveal" style="--d: .08s">SOLEDAYO X keeps every service <span class="grad-text">on time.</span></h1>
+            <p class="lead reveal" style="--d: .16s">A countdown for the screen and the pulpit, a run sheet for every part of the service, and a phone remote, so the whole team knows how long is left. For Mac and Windows.</p>
+            <div id="download" class="reveal" style="--d: .24s">@include('site.partials.os-buttons', ['product' => 'timer'])</div>
+            <div class="hero-note reveal" style="--d: .3s"><span>{{ config('xpro.trial_days') }}-day free trial</span><span>No card needed</span></div>
+        </div>
+        <div class="reveal" style="--d: .2s">
+            @if (file_exists(public_path('images/soledayo-x-screenshot.png')))
+                <img src="{{ asset('images/soledayo-x-screenshot.png') }}" alt="SOLEDAYO X timer on a church screen" style="border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow)">
+            @else
+                <div class="demo-window" style="position: relative">
+                    <div class="demo-bar"><i></i><i></i><i></i><span class="t">SOLEDAYO X · SUNDAY SERVICE</span></div>
+                    <div style="padding: 16px">
+                        <div class="clock" data-countdown="1499" style="padding: 54px 20px"><div class="mono" style="opacity: .6">Sermon</div><div class="time" style="font-size: 110px">24:59</div><div class="mono" style="opacity: .6">Next · Altar call</div><span class="bar"></span></div>
+                        <div class="demo-steps" style="margin-top: 14px"><span class="chip">PRAISE ✓</span><span class="chip">OFFERING ✓</span><span class="chip on">SERMON</span><span class="chip">ALTAR CALL</span></div>
+                    </div>
                 </div>
-            </div>
-        @endif
+            @endif
+        </div>
     </div>
 </section>
 
@@ -38,7 +42,7 @@
                 ['See how services went', 'How long each part took against the plan, so next Sunday is easier to plan.'],
                 ['Works with SoleXpro', 'Show the SOLEDAYO X countdown on the SoleXpro screens and stage display.'],
             ] as [$t, $d])
-                <div class="card feature" style="min-height: 0"><h3 style="margin-top: 0">{{ $t }}</h3><p>{{ $d }}</p></div>
+                <div class="card feature reveal" style="min-height: 0"><h3 style="margin-top: 0">{{ $t }}</h3><p>{{ $d }}</p></div>
             @endforeach
         </div>
     </div>

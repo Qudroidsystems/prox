@@ -1,7 +1,8 @@
 @extends('site.layout', ['title' => 'Library', 'description' => 'Song packs, Bible translations, themes and backgrounds for SoleXpro.'])
 @section('content')
-<section style="padding-bottom: 20px">
-    <div class="wrap">
+<section class="page-head" style="padding-bottom: 20px">
+    <div class="bg-grid"></div>
+    <div class="wrap reveal" style="position: relative">
         <span class="kicker">Library</span>
         <h1>Songs, Bibles and looks, ready to use</h1>
         <p class="lead" style="max-width: 680px">Everything here can also be downloaded from inside SoleXpro (Library › Online). Items marked “Licensed” come with an active licence.</p>
@@ -17,7 +18,7 @@
     <div class="wrap">
         <div class="grid3">
             @forelse ($items as $i)
-                <div class="card" style="display: flex; flex-direction: column; gap: 10px">
+                <div class="card reveal" style="display: flex; flex-direction: column; gap: 10px">
                     <div style="display: flex; justify-content: space-between; gap: 10px"><span class="mono dim">{{ $i->kindName() }}</span><span @class(['pill', 'pill-green' => $i->isFree()])>{{ $i->isFree() ? 'FREE' : 'LICENSED' }}</span></div>
                     <h3 style="margin: 0; font-size: 18px">{{ $i->title }}</h3>
                     @if ($i->description)<p class="muted" style="margin: 0; font-size: 14px">{{ $i->description }}</p>@endif

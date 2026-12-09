@@ -2,7 +2,7 @@
 @section('content')
 <section>
     <div class="wrap split">
-        <div>
+        <div class="reveal">
             <span class="kicker">Contact</span>
             <h1>Talk to the SoleXpro team</h1>
             <p class="lead">Questions before buying, help with a licence, something not working, or an idea for the next version. We answer by email, usually within a day.</p>
@@ -13,7 +13,7 @@
                 @if (config('xpro.support_email'))<p class="muted" style="margin: 10px 0 0">Email: <a href="mailto:{{ config('xpro.support_email') }}">{{ config('xpro.support_email') }}</a></p>@endif
             </div>
         </div>
-        <form class="card" method="post" action="{{ route('contact.send') }}" style="padding: 28px">
+        <form class="card reveal" style="--d: .1s; padding: 28px" method="post" action="{{ route('contact.send') }}">
             @csrf
             <div style="position: absolute; left: -9999px" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="grid2" style="gap: 0 16px">

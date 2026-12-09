@@ -1,7 +1,8 @@
 @extends('site.layout', ['title' => 'Help and tutorials', 'description' => 'Guides and video tutorials for SoleXpro and SOLEDAYO X.'])
 @section('content')
-<section style="padding-bottom: 20px">
-    <div class="wrap">
+<section class="page-head" style="padding-bottom: 20px">
+    <div class="bg-grid"></div>
+    <div class="wrap reveal" style="position: relative">
         <span class="kicker">Help centre</span>
         <h1>Guides and tutorials</h1>
         <p class="lead" style="max-width: 640px">Step-by-step help for setting up the desk, bringing in songs, going live and training new volunteers.</p>
@@ -18,7 +19,7 @@
             <h3 class="mono dim" style="margin: 30px 0 14px; font-size: 12px">{{ $category }}</h3>
             <div class="grid3">
                 @foreach ($guides as $g)
-                    <a class="guide-link" href="{{ route('help.guide', $g) }}">
+                    <a class="guide-link reveal" href="{{ route('help.guide', $g) }}">
                         <b>{{ $g->title }}</b>@if ($g->video_url) <span class="pill" style="margin-left: 6px">VIDEO</span>@endif
                         @if ($g->summary)<p>{{ $g->summary }}</p>@endif
                     </a>

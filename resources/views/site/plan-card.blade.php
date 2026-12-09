@@ -1,5 +1,5 @@
 {{-- One plan: name, price, what it includes, and its Buy button. --}}
-<div @class(['card', 'plan', 'featured' => ! empty($p['featured'])])>
+<div @class(['card', 'plan', 'reveal', 'featured' => ! empty($p['featured'])])>
     <div style="display: flex; justify-content: space-between; align-items: center">
         <span class="mono" style="color: {{ ! empty($p['featured']) ? 'var(--white)' : 'var(--muted)' }}">{{ $p['name'] }}</span>
         @if (! empty($p['badge']))<span class="pill pill-green">{{ $p['badge'] }}</span>@endif

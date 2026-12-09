@@ -1,9 +1,10 @@
 @extends('site.layout', ['title' => 'Pricing', 'description' => 'SoleXpro licences: pay once, with a year of updates.'])
 @section('content')
-<section class="hero" style="padding-bottom: 20px">
-    <div class="wrap">
-        <span class="eyebrow">Pay once · keep it</span>
-        <h1 style="font-size: 60px">Simple pricing for every church</h1>
+<section class="hero center" style="padding-bottom: 20px">
+    <div class="bg-grid"></div>
+    <div class="wrap" style="position: relative">
+        <span class="eyebrow reveal"><span class="dot"></span>Pay once · keep it</span>
+        <h1 class="reveal" style="font-size: 60px; --d: .08s">Simple pricing for every church</h1>
         <p class="lead">Each licence is yours to keep and includes a year of new versions. Renew updates when you want them; SoleXpro keeps working either way.</p>
     </div>
 </section>
@@ -20,7 +21,7 @@
 </section>
 
 <section id="download" style="padding-top: 10px">
-    <div class="wrap" style="text-align: center">
+    <div class="wrap center reveal" style="text-align: center">
         <span class="kicker">Try it first</span>
         <h2>Download the free trial</h2>
         <p class="lead" style="max-width: 640px; margin: 0 auto">Every feature for {{ config('xpro.trial_days') }} days. The trial starts the first time you open SoleXpro. @if ($version)Version {{ $version }}.@endif</p>
